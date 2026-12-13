@@ -1,1 +1,1 @@
-TODO: describe this submission.
+For every sufficiently large $n$, we construct $n$ points in the plane whose rectangle Delaunay graph has chromatic number at least $\exp(c\log n/\log\log n)$ for an absolute constant $c>0$. The construction recursively combines random partial permutations and uses short codes to bound the size of independent sets.

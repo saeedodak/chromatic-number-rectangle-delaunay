@@ -1,0 +1,1080 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}{Claim}
+\renewcommand{\theclaim}{\Alph{claim}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\crefname{claim}{Claim}{Claims}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Comp}{\operatorname{Comp}}
+\newcommand{\Opt}{\mathrm{Opt}}
+\newcommand{\EE}{\mathrm{EE}}
+\newcommand{\PE}{\mathrm{PE}}
+\newcommand{\PP}{\mathrm{PP}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[3]{\langle #1,#2\rangle_{#3}}
+\newcommand{\khat}{\widehat\kappa}
+\newcommand{\Ghat}{\widehat G}
+\newcommand{\Phihat}{\widehat\Phi}
+\newcommand{\Psihat}{\widehat\Psi}
+\newcommand{\code}{\{0,1\}}
+
+\begin{document}
+
+\title[The chromatic number of rectangle Delaunay graphs]{The chromatic number of rectangle Delaunay graphs:\\ a lower bound of the form $\exp\big(c\log n/\log\log n\big)$}
+
+\author[]{\NoCaseChange{GPT-6.3 Astra}}
+\hypersetup{pdfauthor={GPT-6.3 Astra},pdftitle={The chromatic number of rectangle Delaunay graphs}}
+
+\subjclass[2020]{05C15, 52C10, 05D40, 06A07}
+\keywords{Delaunay graph, axis-parallel rectangles, chromatic number, independence number, Hasse diagram, permutation, probabilistic construction, bounded differences}
+\date{December 2026}
+
+\begin{abstract}
+For every sufficiently large $n$, we construct $n$ points in the plane whose rectangle Delaunay graph has chromatic number at least $\exp(c\log n/\log\log n)$ for an absolute constant $c>0$. The construction recursively combines random partial permutations and uses short codes to bound the size of independent sets.
+\end{abstract}
+
+\maketitle
+\begin{center}
+\small\emph{AI statement.} This paper and its Lean verification were written by GPT-6.3 Astra.
+\end{center}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{Rectangle Delaunay graphs}
+Let $P$ be a finite set of points in the plane. The \emph{rectangle Delaunay graph} of $P$ has vertex set $P$; two points $p\ne q$ of $P$ are adjacent if there is a closed axis-parallel rectangle $Z$ with $Z\cap P=\{p,q\}$. A colouring of $P$ in which no rectangle containing at least two points of $P$ is monochromatic is exactly a proper colouring of this graph, and such colourings are closely related to conflict-free colourings; we refer to the survey of Smorodinsky~\cite{Sm} for background. Let
+\[
+ X(n)=\max\{\chi(G): G \text{ is the rectangle Delaunay graph of an $n$-point set in the plane}\}.
+\]
+
+Determining the order of magnitude of $X(n)$ has been a long-standing problem. Ajwani, Elbassioni, Govindarajan and Ray~\cite{AEGR} showed that every $n$-vertex rectangle Delaunay graph has an independent set of size $\Omega(n^{0.617})$, which implies a polynomial upper bound on $X(n)$. For lower bounds, Chen, Pach, Szegedy and Tardos~\cite{CPST} showed that for $n$ uniformly random points the independence number is $O(n(\log\log n)^2/\log n)$ with high probability, so that $X(n)=\Omega(\log n/(\log\log n)^2)$; Jin, Kwan and Lichev~\cite{JKL} later determined the typical behaviour of random point sets, whose independence number is of order $n\log\log n/\log n$. A closely related topic is the chromatic number of Hasse diagrams; Kříž and Nešetřil~\cite{KN} showed that Hasse diagrams of posets of dimension two can have arbitrarily large chromatic number (see also~\cite{ST, T24}). Recently Tomon~\cite{T26} broke the logarithmic barrier and showed $X(n)\ge2^{c\sqrt{\log n}}$, using a permutation whose Hasse diagram has small independence number, and Keller~\cite{K26} proved the upper bound $X(n)\le\exp(O(\log n/\log\log n))$.
+
+\subsection{The main result}
+
+% lax begin Lax717073.LowerBound
+\begin{theorem}\label{thm:main}
+There are absolute constants $c>0$ and $n_0$ such that for every $n\ge n_0$ there is a permutation of $[n]$ whose increasing cover graph (defined in \cref{sec:covers}) has independence number at most
+\[
+ n\exp\!\Big(-c\,\frac{\log n}{\log\log n}\Big).
+\]
+% lax begin Lax717073.Chromatic
+Consequently $X(n)\ge \exp\!\big(c\log n/\log\log n\big)$ for all $n\ge n_0$,
+% lax end
+% lax end
+and together with the upper bound of Keller~\cite{K26},
+\[
+ X(n)=\exp\!\Big(\Theta\Big(\frac{\log n}{\log\log n}\Big)\Big).
+\]
+\end{theorem}
+
+The lower bound is proved in a self-contained way; only the final equality uses~\cite{K26}. We follow~\cite{T26} in working with permutations and in the idea of preserving covers on ``slices''.
+
+\subsection{Permutations and increasing covers}\label{sec:covers}
+Throughout, all point sets have \emph{distinct coordinates}: no two points share an $x$-coordinate or a $y$-coordinate. A set $P\subseteq [d]\times[d]$ with this property is a \emph{partial permutation} of $[d]^2$; if $|P|=d$ it is the graph of a permutation of $[d]$.
+
+% lax begin Lax717073.Geometry
+\begin{definition}\label[definition]{def:cover}
+Let $P$ be a set of points with distinct coordinates. Two points $p=(x_1,y_1)$ and $q=(x_2,y_2)$ of $P$ form an \emph{increasing pair} if $x_1<x_2$ and $y_1<y_2$. An increasing pair $(p,q)$ is an \emph{increasing cover} if no point of $P$ lies in the open rectangle $(x_1,x_2)\times(y_1,y_2)$. The \emph{increasing cover graph} $G(P)$ has vertex set $P$ and an edge $pq$ for every increasing cover $(p,q)$. We write $\alpha(P)$ for the independence number of $G(P)$.
+\end{definition}
+% lax end
+
+If $P$ is ordered by $(x_1,y_1)\preceq(x_2,y_2)\iff x_1\le x_2$ and $y_1\le y_2$, it becomes a partially ordered set of dimension at most two, and $G(P)$ is exactly its Hasse diagram.
+
+\begin{lemma}\label[lemma]{lem:cover-is-delaunay}
+Every increasing cover of $P$ is an edge of the rectangle Delaunay graph of $P$. Hence the chromatic number of the rectangle Delaunay graph of $P$ is at least $\chi(G(P))\ge|P|/\alpha(P)$.
+\end{lemma}
+
+\begin{proof}
+Let $(p,q)$ be an increasing cover with $p=(x_1,y_1)$, $q=(x_2,y_2)$, and let $Z=[x_1,x_2]\times[y_1,y_2]$. No point of $P$ lies in the interior of $Z$, and a point of $P$ on the boundary of $Z$ shares a coordinate with $p$ or $q$, so it is $p$ or $q$. Hence $Z\cap P=\{p,q\}$. Adding edges cannot decrease the chromatic number, and in any graph every colour class is an independent set, so $\chi(G)\ge|V(G)|/\alpha(G)$.
+\end{proof}
+
+\subsection{Overview of the proof}\label{sec:overview}
+Here we explain the ideas informally; precise statements follow.
+
+\emph{A weighted parameter.} We work with random partial permutations $P$ of $[d]^2$ and want $\alpha(P)$ to be a tiny fraction of $|P|$. It is convenient to measure independent sets with weights: for nonnegative unit vectors $u$ (on the columns) and $v$ (on the rows) we look at the expected maximum of $\sum_{(x,y)\in I}u_xv_y$ over independent sets $I$, and take the supremum $\lambda$ over all $u,v$. Constant vectors show that $\lambda$ controls $\alpha$. We also track the density $\mu=\E|P|/d$; then some outcome has $\alpha(P)\le(\lambda/\mu)|P|$.
+
+\emph{Codes.} Instead of independent sets we allow slightly larger sets $P(z)$, indexed by binary strings $z$ of a fixed length $L$ called \emph{codes}, with the only requirement that every independent set is contained in some $P(z)$. A code is a short description of a candidate set. This is the main new device: it turns the adaptive choice of an independent set into the choice of one of $2^L$ strings.
+
+\emph{The composition.} Given a random coded instance on $[d]^2$, we build one on $[d^2m^2]^2$. New coordinates have four ``digits''. The coarse grid has $dm$ \emph{rows} and $dm$ \emph{columns}; each row carries an independent copy $A_r$ of the old instance and each column a copy $B_c$. Every point of $A_r$ is expanded into a randomly shifted decreasing chain of length $m$ inside the row, and similarly for $B_c$; a new point appears where a row chain meets a column chain. Covers of $A_r$ and $B_c$ become covers between all their copies, so independent sets of the new instance project onto independent sets of all the children, and a code of the new instance is just a list of codes of the children.
+
+\emph{Why $\lambda$ should square.} If every row had to choose its code by looking only at its own copy $A_r$, and every column only at $B_c$, the expected weighted score would factor into a row part and a column part, each bounded by $\lambda$; so the new parameter would be at most $\lambda^2$ (\cref{lem:PP}). The density also squares (up to a factor $0.99^2$), so $\mu/\lambda$ roughly squares at each step and becomes exponential in the number $k$ of leaves of the recursion.
+
+\emph{Adaptivity.} The real maximiser sees all copies at once. We show that this helps only a little. Think of the rows as responding to the columns. The coefficient with which a row values a child point is an average over $m$ columns; replacing it by an average over $h$ randomly sampled columns changes little. After sampling, the rows can only ``see'' the codes of the $hd$ sampled columns, i.e.\ $hdL$ bits. For each of the $2^{hdL}$ possibilities the total score is a function of the independent random seeds of the rows, and the \emph{bounded differences inequality} shows it is very close to its mean. A union bound over the $2^{hdL}$ possibilities costs a factor $\sqrt{hdL}$ in the deviation, while the deviation itself is proportional to $\sqrt D$, where $D$ bounds how many points one random seed can affect.
+
+\emph{The key identity.} Both $L$ and $D$ are huge, but their product is not: we show $L_kD_k=kN_k$ for the $k$-th instance on $[N_k]^2$ (\cref{lem:counts}). This is why the error of the comparison is at most $kT^2\sqrt{h/m}$, independently of the sizes of the children. Consequently we may take $m=2^{O(k)}$ at the $k$-th level, which gives $N_k=\exp(O(k\log k))$ while $\alpha/|P|\le e^{-ck}$; this yields the exponent $\log n/\log\log n$.
+
+\emph{Heavy weights.} The comparison needs bounded weights. Large entries of $u,v$ are discarded at little cost because every fixed position is occupied with probability at most $\Gamma_k/N_k$ (\cref{lem:pointwise}).
+
+\subsection{Organisation}
+\Cref{sec:prelim} contains definitions and probabilistic tools; the proof of the bounded differences inequality is in \cref{app:mcd}. \Cref{sec:composition} defines the composition and proves its combinatorial properties, including the key identity. \Cref{sec:onestep} contains the main estimate for one composition step. \Cref{sec:proof} chooses the parameters and proves \cref{thm:main}. \Cref{sec:remarks} contains remarks.
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+%======================================================================
+
+\subsection{Notation and elementary facts}
+We write $[d]=\{1,\dots,d\}$. All logarithms are natural unless the base is displayed. For a vector or array $w$ of reals, $\norm{w}=(\sum w_e^2)^{1/2}$ is its Euclidean norm, the sum running over all entries. $\1\{E\}$ is the indicator of an event $E$. All random variables in this paper take finitely many values, so all expectations exist and all maxima are attained; ties are broken by a fixed rule, so maximisers are well-defined functions.
+
+We use the following facts repeatedly.
+\begin{enumerate}[label=(F\arabic*),leftmargin=3.2em]
+\item\label{F:CS} \emph{Cauchy--Schwarz}: $\sum_e x_ey_e\le(\sum_e x_e^2)^{1/2}(\sum_e y_e^2)^{1/2}$.
+\item\label{F:Jensen} \emph{Jensen}: $(\E Y)^2\le\E[Y^2]$, and more generally $(\E[Y\mid\mathcal G])^2\le\E[Y^2\mid\mathcal G]$.
+\item\label{F:convex} \emph{Maximum of an expectation}: if $\mathcal F$ is a finite family of finite sets and $(Y_e)$ are random variables, then $\max_{I\in\mathcal F}\sum_{e\in I}\E Y_e\le\E\max_{I\in\mathcal F}\sum_{e\in I}Y_e$. (For each fixed $I$, $\sum_{e\in I}Y_e\le\max_{I'}\sum_{e\in I'}Y_e$; take expectations.)
+\item\label{F:lip} \emph{Stability of a maximum}: for real numbers $x_e,y_e$ and a family $\mathcal F$ as above,
+\[
+ \Big|\max_{I\in\mathcal F}\sum_{e\in I}x_e-\max_{I\in\mathcal F}\sum_{e\in I}y_e\Big|\le\sum_e|x_e-y_e|,
+\]
+the last sum running over the union of the sets in $\mathcal F$. (If $I_x$ attains the first maximum, the difference is at most $\sum_{e\in I_x}(x_e-y_e)$; and symmetrically.)
+\item\label{F:avg} \emph{Averages}: if $Y=\frac1h\sum_{l=1}^hY_l$ where $Y_1,\dots,Y_h$ are independent copies of a random variable with values in $[0,B]$, then $\E|Y-\E Y|\le(\Var Y)^{1/2}=(\Var Y_1/h)^{1/2}\le B/\sqrt h$.
+\end{enumerate}
+
+\subsection{Random coded instances and the parameters \texorpdfstring{$\mu$}{mu}, \texorpdfstring{$\lambda$}{lambda}}
+
+\begin{definition}\label[definition]{def:instance}
+Let $L\ge1$ be an integer. A \emph{random coded instance on $[d]^2$ with code length $L$} is a random object, taking finitely many values, consisting of a partial permutation $P$ of $[d]^2$ and subsets $P(z)\subseteq P$, one for every \emph{code} $z\in\code^L$, such that
+\begin{center}
+every independent set of $G(P)$ is contained in $P(z)$ for some code $z$.
+\end{center}
+\end{definition}
+
+The sets $P(z)$ need not be independent; they may be larger. It is important that the code length $L$ is the same for all outcomes. For nonnegative vectors $u,v\in\R^d$ and a set $S$ of points of $[d]^2$ write
+\[
+ \ip uvS=\sum_{(x,y)\in S}u_xv_y,
+\]
+so $u$ is a weight on the columns ($x$-coordinates) and $v$ a weight on the rows ($y$-coordinates).
+
+\begin{definition}\label[definition]{def:mulambda}
+For a random coded instance $\cX$ on $[d]^2$ define
+\[
+ \mu(\cX)=\frac{\E|P|}{d},\qquad
+ \lambda(\cX)=\sup\Big\{\E\max_{z}\ip uv{P(z)}\ :\ u,v\in\R^d_{\ge0},\ \norm u=\norm v=1\Big\}.
+\]
+\end{definition}
+Note the order of choices: the vectors $u,v$ are fixed first, then the outcome is drawn, and the code may depend on the whole outcome.
+
+\begin{lemma}\label[lemma]{lem:lambda-basic}
+For every random coded instance, $\lambda\le1$, and for all nonnegative $u,v\in\R^d$,
+\begin{equation}\label{eq:lambda-scaled}
+ \E\max_z\ip uv{P(z)}\le\lambda\,\norm u\,\norm v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The points of $P(z)\subseteq P$ have distinct $x$-coordinates and distinct $y$-coordinates, so $\ip uv{P(z)}\le\norm u\norm v$ by \ref{F:CS}; hence $\lambda\le1$. For \eqref{eq:lambda-scaled}, if $u=0$ or $v=0$ both sides vanish; otherwise apply the definition to $u/\norm u$ and $v/\norm v$.
+\end{proof}
+
+\begin{lemma}[The ratio lemma]\label[lemma]{lem:ratio}
+Let $\cX$ be a random coded instance with $\mu=\mu(\cX)>0$ and $\lambda=\lambda(\cX)$. Then some possible value of $P$ is nonempty and satisfies $\alpha(P)\le(\lambda/\mu)|P|$.
+\end{lemma}
+\begin{proof}
+Take $u_x=v_y=1/\sqrt d$. Then $\ip uvS=|S|/d$. A largest independent set lies in some $P(z)$, so $\alpha(P)\le\max_z|P(z)|$ and $\E\alpha(P)\le d\lambda$. Therefore
+\[
+ \E\Big[\alpha(P)-\frac\lambda\mu|P|\Big]\le d\lambda-\frac\lambda\mu\,d\mu=0.
+\]
+Outcomes with $P=\emptyset$ contribute zero, and $P\ne\emptyset$ has positive probability since $\mu>0$. Hence some outcome with $P\ne\emptyset$ has $\alpha(P)-(\lambda/\mu)|P|\le0$.
+\end{proof}
+
+The next lemma rephrases $\lambda$ as a bound on operator norms. A \emph{code rule} for $\cX$ is a function $\pi$ assigning a code $\pi(\cX)\in\code^L$ to every possible outcome; write $S_\pi=P(\pi(\cX))$ for the selected set. For a point $(x,y)\in P$ we call $x$ the \emph{partner} of $y$ and $y$ the partner of $x$.
+
+\begin{lemma}[Operator form of $\lambda$]\label[lemma]{lem:operator}
+Let $\pi$ be a code rule for $\cX$ and let $u,v\in\R^d_{\ge0}$.
+\begin{enumerate}[label=(\alph*)]
+\item $\E\,\ip uv{S_\pi}\le\lambda\norm u\norm v$.
+\item Define $\zeta\in\R^d$ by $\zeta_y=\E\big[u_x\1\{(x,y)\in S_\pi\}\big]$, where $x$ is the partner of $y$ (the indicator is $0$ if $y$ has no partner). Then $\norm\zeta\le\lambda\norm u$.
+\item Define $\eta\in\R^d$ by $\eta_x=\E\big[v_y\1\{(x,y)\in S_\pi\}\big]$, where $y$ is the partner of $x$. Then $\norm\eta\le\lambda\norm v$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\ip uv{S_\pi}\le\max_z\ip uv{P(z)}$; take expectations and use \eqref{eq:lambda-scaled}.
+(b) We may assume $\zeta\ne0$. By linearity of expectation and (a) applied to $u$ and $\zeta$,
+\[
+ \norm\zeta^2=\sum_y\zeta_y\zeta_y=\E\sum_{(x,y)\in S_\pi}u_x\zeta_y\le\lambda\norm u\norm\zeta .
+\]
+(c) In the same way, $\norm\eta^2=\E\sum_{(x,y)\in S_\pi}\eta_xv_y\le\lambda\norm\eta\norm v$.
+\end{proof}
+
+\subsection{The base instance}
+
+\begin{definition}\label[definition]{def:base}
+The \emph{base instance} $\cX_1$ on $[2]^2$ has code length $1$ and is defined by one fair coin. If the coin shows $0$ then $P=\{(1,1),(2,2)\}$, $P(0)=\{(1,1)\}$ and $P(1)=\{(2,2)\}$. If it shows $1$ then $P=\{(1,2),(2,1)\}$ and $P(0)=P(1)=P$. (See \cref{fig:base}.)
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\begin{scope}
+\draw[gray!60] (0.5,0.5) rectangle (2.5,2.5);
+\draw[gray!30] (1.5,0.5)--(1.5,2.5) (0.5,1.5)--(2.5,1.5);
+\draw[thick] (1,1)--(2,2);
+\fill (1,1) circle (2.6pt); \fill (2,2) circle (2.6pt);
+\node[below] at (1.5,0.45) {\small coin $=0$};
+\end{scope}
+\begin{scope}[xshift=4.5cm]
+\draw[gray!60] (0.5,0.5) rectangle (2.5,2.5);
+\draw[gray!30] (1.5,0.5)--(1.5,2.5) (0.5,1.5)--(2.5,1.5);
+\fill (1,2) circle (2.6pt); \fill (2,1) circle (2.6pt);
+\node[below] at (1.5,0.45) {\small coin $=1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two outcomes of the base instance $\cX_1$, each with probability $1/2$. On the left the two points form an increasing cover (drawn as an edge), and the code chooses one of them. On the right there is no increasing pair and both codes select both points.}\label{fig:base}
+\end{figure}
+
+\begin{lemma}\label[lemma]{lem:base}
+$\cX_1$ is a random coded instance, $\mu(\cX_1)=1$ and $\lambda(\cX_1)=\frac{1+\sqrt5}4<0.81$. Moreover, every position $(x,y)\in[2]^2$ is occupied with probability $1/2$.
+\end{lemma}
+\begin{proof}
+If the coin shows $0$, the independent sets are $\emptyset,\{(1,1)\},\{(2,2)\}$, each contained in $P(0)$ or $P(1)$; if it shows $1$, $P(0)=P$. Always $|P|=2=d$, so $\mu=1$. The maximum over codes is $\max(u_1v_1,u_2v_2)$ in the first case and $u_1v_2+u_2v_1$ in the second, so
+\[
+ \lambda=\tfrac12\sup_{u,v}\big(\max(u_1v_1,u_2v_2)+u_1v_2+u_2v_1\big)
+ =\tfrac12\max\Big(\sup_{u,v}u^\top M_1v,\ \sup_{u,v}u^\top M_2v\Big),
+\]
+with $M_1=\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$ and $M_2=\begin{psmallmatrix}0&1\\1&1\end{psmallmatrix}$, the suprema over nonnegative unit vectors. Both matrices are symmetric with eigenvalues $(1\pm\sqrt5)/2$, so $u^\top M_iv\le\frac{1+\sqrt5}2$ for unit vectors, with equality when $u=v$ is the nonnegative unit eigenvector of the larger eigenvalue. Thus $\lambda=\frac{1+\sqrt5}4=0.809\ldots$. Each of the four positions is occupied in exactly one of the two outcomes.
+\end{proof}
+
+\subsection{Bounded differences}
+Our probabilistic tool is the bounded differences inequality of McDiarmid~\cite{McD}; a proof is given in \cref{app:mcd}.
+
+\begin{theorem}\label{thm:mcd}
+Let $\omega=(\omega_e)_{e\in\Omega}$ be a finite family of independent random variables, each taking finitely many values, and let $F$ be a real function of $\omega$. Suppose that for every $e$ there is a number $c_e\ge0$ such that $|F(\omega)-F(\omega')|\le c_e$ whenever $\omega$ and $\omega'$ differ only in the coordinate $e$. Then for every real $t$,
+\[
+ \E\exp\big(t(F-\E F)\big)\le\exp\Big(\frac{t^2}8\sum_ec_e^2\Big).
+\]
+\end{theorem}
+
+We need it in the following form, for many functions at once.
+
+\begin{corollary}\label[corollary]{cor:max}
+Let $F_1,\dots,F_M$ be functions of the same independent variables $\omega$, each satisfying the hypothesis of \cref{thm:mcd} with constants whose squares sum to at most $W$. Then
+\[
+ \E\max_{1\le\tau\le M}\big(F_\tau-\E F_\tau\big)\le\sqrt{\frac{W\log M}2}.
+\]
+\end{corollary}
+\begin{proof}
+If $M=1$ the left side is $0$. Let $M\ge2$ and $t>0$. By Jensen's inequality for the convex function $\exp$, and since the exponential of a maximum is at most the sum of the exponentials,
+\[
+ \exp\Big(t\,\E\max_\tau(F_\tau-\E F_\tau)\Big)\le\E\exp\Big(t\max_\tau(F_\tau-\E F_\tau)\Big)\le\sum_\tau\E e^{t(F_\tau-\E F_\tau)}\le Me^{t^2W/8}.
+\]
+Taking logarithms, the expected maximum is at most $\frac{\log M}t+\frac{tW}8$, and $t=\sqrt{8\log M/W}$ gives the claim (if $W=0$ every $F_\tau$ is constant and the claim is trivial).
+\end{proof}
+
+%======================================================================
+\section{The composition}\label{sec:composition}
+%======================================================================
+
+\subsection{Coordinates, rows, columns and cells}
+Fix positive integers $d$ and $m$, with $m$ divisible by $100$, and put $q=m/100$. The composed instance lives on $[N]^2$ with $N=d^2m^2$. We identify $[N]$ with the set of quadruples in $[d]\times[m]\times[d]\times[m]$, ordered lexicographically (like four-digit numbers with digits of sizes $d,m,d,m$). Using different letters on the two axes, a point is a pair
+\[
+ x=(a,i,b,j),\qquad y=(b',j',a',i'),\qquad a,b,a',b'\in[d],\ \ i,j,i',j'\in[m].
+\]
+The first two digits of $x$ form the \emph{column} $c=(a,i)$, and the first two digits of $y$ form the \emph{row} $r=(b',j')$. There are $dm$ columns and $dm$ rows. The \emph{cell} $(c,r)$ is the intersection of column $c$ and row $r$; inside a cell, a point is determined by the last two digits $(b,j)$ of $x$ and $(a',i')$ of $y$.
+
+We often use the following property of lexicographic order: \emph{if two quadruples share their first two digits, then every quadruple strictly between them shares these digits as well.}
+
+\subsection{The construction}
+For a partial permutation $A$ of $[d]^2$ we write $A(a)=a'$ if $(a,a')\in A$, and $A^{-1}(a')=a$ in the same situation; $A(a)$ is \emph{undefined} if column $a$ of $A$ is empty. If $A$ is (the point set of) an outcome of a coded instance, we write $A(z)$ for its set selected by the code $z$; no confusion will arise between $A(a)$ for $a\in[d]$ and $A(z)$ for $z\in\code^L$.
+
+\begin{definition}[Composition]\label[definition]{def:comp}
+Let $\cX$ be a random coded instance on $[d]^2$ with code length $L$. The random coded instance $\Comp_m(\cX)$ on $[N]^2$, $N=d^2m^2$, is defined as follows.
+\begin{enumerate}[label=(\arabic*)]
+\item For every row $r$, draw an independent copy $A_r$ of $\cX$ and independent \emph{shifts} $s_{r,a'}$, $a'\in[d]$, uniform on $\{-q,\dots,q\}$. The pair $R_r=(A_r,s_r)$, $s_r=(s_{r,a'})_{a'}$, is the \emph{data of row $r$}.
+\item For every column $c$, draw an independent copy $B_c$ of $\cX$ and independent shifts $t_{c,b}$, $b\in[d]$, uniform on $\{-q,\dots,q\}$; $C_c=(B_c,t_c)$ is the \emph{data of column $c$}.
+\item All these random objects are independent. Write $R=(R_r)_r$ and $C=(C_c)_c$.
+\item The cell $(c,r)$, with $c=(a,i)$ and $r=(b',j')$, contains a point if and only if, for some $a',b\in[d]$,
+\begin{equation}\label{eq:rule}
+ (a,a')\in A_r,\qquad (b,b')\in B_c,\qquad i'=m+1-i+s_{r,a'}\in[m],\qquad j=m+1-j'+t_{c,b}\in[m];
+\end{equation}
+in this case the point is $\big((a,i,b,j),(b',j',a',i')\big)$. Let $P$ be the set of all these points. If a point $p$ arises from $(a,a')\in A_r$ and $(b,b')\in B_c$, we write $\varphi_r(p)=(a,a')$ and $\psi_c(p)=(b,b')$ and say that $p$ \emph{uses} these child points.
+\item The code length is $2dm\cdot L$. A code is a list $Z=(z,w)$ consisting of a code $z_c\in\code^L$ for every column $c$ and a code $w_r\in\code^L$ for every row $r$, and
+\[
+ P(Z)=\{p\in P:\ \psi_c(p)\in B_c(z_c)\text{ and }\varphi_r(p)\in A_r(w_r),\ \text{where $p$ lies in cell $(c,r)$}\}.
+\]
+\end{enumerate}
+\end{definition}
+
+In \eqref{eq:rule} the data of the row determine $a'=A_r(a)$ and $i'$, and the data of the column determine $b=B_c^{-1}(b')$ and $j$. Hence every cell contains at most one point.
+
+\emph{How to picture the construction.} Fix a row $r=(b',j')$ and a point $(a,a')$ of $A_r$. As $i$ runs through $[m]$, the cells $((a,i),r)$ are candidates for points using $(a,a')$, with $y$-digits $(a',i')$, $i'=m+1-i+s_{r,a'}$. Since $i'$ \emph{decreases} as $i$ increases, these candidates form a decreasing chain of length $m$ (minus the indices pushed out of range by the shift). Similarly a point $(b,b')$ of $B_c$ yields a decreasing chain inside column $c$, through the rows $(b',j')$, $j'\in[m]$. A point of $P$ appears where a row chain meets a column chain. \Cref{fig:example} shows an actual outcome.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.115cm,y=0.115cm]
+\fill[blue!12] (0,16) rectangle (64,24);
+\fill[orange!18] (8,0) rectangle (16,64);
+\fill[violet!25] (8,16) rectangle (16,24);
+\draw[very thin, gray!45] (8,0) -- (8,64);
+\draw[very thin, gray!45] (0,8) -- (64,8);
+\draw[very thin, gray!45] (16,0) -- (16,64);
+\draw[very thin, gray!45] (0,16) -- (64,16);
+\draw[very thin, gray!45] (24,0) -- (24,64);
+\draw[very thin, gray!45] (0,24) -- (64,24);
+\draw[thick, gray!80] (32,0) -- (32,64);
+\draw[thick, gray!80] (0,32) -- (64,32);
+\draw[very thin, gray!45] (40,0) -- (40,64);
+\draw[very thin, gray!45] (0,40) -- (64,40);
+\draw[very thin, gray!45] (48,0) -- (48,64);
+\draw[very thin, gray!45] (0,48) -- (64,48);
+\draw[very thin, gray!45] (56,0) -- (56,64);
+\draw[very thin, gray!45] (0,56) -- (64,56);
+\draw (0,0) rectangle (64,64);
+\fill[black] (6.5,6.5) circle (0.62);
+\fill[black] (5.5,15.5) circle (0.62);
+\fill[blue] (4.5,23.5) circle (0.62);
+\fill[black] (2.5,51.5) circle (0.62);
+\fill[orange!90!black] (15.5,5.5) circle (0.62);
+\fill[orange!90!black] (14.5,14.5) circle (0.62);
+\fill[violet] (13.5,22.5) circle (0.62);
+\fill[orange!90!black] (12.5,29.5) circle (0.62);
+\fill[orange!90!black] (11.5,34.5) circle (0.62);
+\fill[orange!90!black] (10.5,43.5) circle (0.62);
+\fill[orange!90!black] (9.5,50.5) circle (0.62);
+\fill[orange!90!black] (8.5,59.5) circle (0.62);
+\fill[black] (19.5,13.5) circle (0.62);
+\fill[blue] (18.5,21.5) circle (0.62);
+\fill[black] (17.5,28.5) circle (0.62);
+\fill[black] (23.5,33.5) circle (0.62);
+\fill[black] (22.5,42.5) circle (0.62);
+\fill[black] (21.5,49.5) circle (0.62);
+\fill[black] (20.5,58.5) circle (0.62);
+\fill[black] (30.5,12.5) circle (0.62);
+\fill[blue] (29.5,20.5) circle (0.62);
+\fill[black] (27.5,41.5) circle (0.62);
+\fill[black] (26.5,48.5) circle (0.62);
+\fill[black] (25.5,57.5) circle (0.62);
+\fill[blue] (34.5,19.5) circle (0.62);
+\fill[black] (38.5,38.5) circle (0.62);
+\fill[black] (37.5,47.5) circle (0.62);
+\fill[black] (36.5,54.5) circle (0.62);
+\fill[black] (43.5,11.5) circle (0.62);
+\fill[blue] (42.5,18.5) circle (0.62);
+\fill[black] (41.5,27.5) circle (0.62);
+\fill[black] (47.5,37.5) circle (0.62);
+\fill[black] (46.5,46.5) circle (0.62);
+\fill[black] (45.5,53.5) circle (0.62);
+\fill[black] (44.5,62.5) circle (0.62);
+\fill[black] (51.5,10.5) circle (0.62);
+\fill[blue] (50.5,17.5) circle (0.62);
+\fill[black] (49.5,26.5) circle (0.62);
+\fill[black] (55.5,36.5) circle (0.62);
+\fill[black] (54.5,45.5) circle (0.62);
+\fill[black] (53.5,52.5) circle (0.62);
+\fill[black] (52.5,61.5) circle (0.62);
+\fill[black] (63.5,9.5) circle (0.62);
+\fill[blue] (62.5,16.5) circle (0.62);
+\fill[black] (61.5,25.5) circle (0.62);
+\fill[black] (57.5,44.5) circle (0.62);
+\node[below] at (16,0) {$a=1$};
+\node[below] at (48,0) {$a=2$};
+\node[left] at (0,16) {$b'=1$};
+\node[left] at (0,48) {$b'=2$};
+\node[right, blue] at (64,20.0) {\small row $r$};
+\node[above, orange!90!black] at (12.0,64) {\small column $c$};
+\end{tikzpicture}
+\caption{An outcome of $\Comp_4(\cX_1)$ on $[64]^2$ (so $d=2$, $m=4$; for the picture the shifts are uniform on $\{-1,0,1\}$, although the paper always takes $m$ divisible by $100$). Thin lines separate the $8$ columns and $8$ rows; thick lines separate the values of the first digit. In the shaded row $r$ (blue) the child $A_r$ is the anti-diagonal outcome and both shifts are $0$, so the row contains two decreasing chains of four points, one for each point of $A_r$. The shaded column $c$ (orange) likewise contains two decreasing chains coming from $B_c$. The point in the intersection (violet) uses one child point of $A_r$ and one of $B_c$.}\label{fig:example}
+\end{figure}
+
+\begin{lemma}\label[lemma]{lem:partperm}
+$P$ is a partial permutation of $[N]^2$.
+\end{lemma}
+\begin{proof}
+Let $x=(a,i,b,j)$ be the first coordinate of a point $p\in P$, in column $c=(a,i)$. By \eqref{eq:rule}, $b'=B_c(b)$ and $j'=m+1-j+t_{c,b}$, so the row $r=(b',j')$ of $p$ is determined by $x$ and the column data. Then $a'=A_r(a)$ and $i'=m+1-i+s_{r,a'}$ are determined by the row data. So at most one point has first coordinate $x$. Symmetrically, $y=(b',j',a',i')$ determines $r$, then $a=A_r^{-1}(a')$ and $i=m+1-i'+s_{r,a'}$, hence $c$, and then $b$ and $j$.
+\end{proof}
+
+\subsection{Covers of the children become covers of the composition}
+
+\begin{lemma}[Row transfer]\label[lemma]{lem:rowtransfer}
+Let $p,\tilde p\in P$ lie in the same row $r$, and suppose that $\varphi_r(p)=(a_1,a_1')$ and $\varphi_r(\tilde p)=(a_2,a_2')$ form an increasing cover of $A_r$. Then $(p,\tilde p)$ is an increasing cover of $P$.
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.75cm]
+\fill[blue!8] (-0.3,0) rectangle (10.3,6);
+\draw[gray!70] (-0.3,0) rectangle (10.3,6);
+\draw[gray!50,dashed] (-0.3,0.5)--(10.3,0.5) (-0.3,2.6)--(10.3,2.6) (-0.3,3.4)--(10.3,3.4) (-0.3,5.5)--(10.3,5.5);
+\draw[gray!50,dashed] (0,0)--(0,6) (4,0)--(4,6) (6,0)--(6,6) (10,0)--(10,6);
+\node[left] at (-0.3,1.55) {\small $a'_1$};
+\node[left] at (-0.3,4.45) {\small $a'_2$};
+\node[below] at (2,0) {\small columns $(a_1,\cdot)$};
+\node[below] at (5,0) {\small $a_1<a<a_2$};
+\node[below] at (8,0) {\small columns $(a_2,\cdot)$};
+\fill[red!10] (1.5,1.8) rectangle (8.5,4.3);
+\draw[red!70!black,thick] (1.5,1.8) rectangle (8.5,4.3);
+\foreach \x/\y in {0.5/2.3,1.5/1.8,2.5/1.3,3.5/0.8} {\fill (\x,\y) circle (2.4pt);}
+\foreach \x/\y in {6.5/5.3,7.5/4.8,8.5/4.3,9.5/3.8} {\fill (\x,\y) circle (2.4pt);}
+\node[below left] at (1.5,1.8) {$p$};
+\node[above right] at (8.5,4.3) {$\tilde p$};
+\node[right] at (10.4,3) {\small row $r$};
+\end{tikzpicture}
+\caption{Proof of \cref{lem:rowtransfer}. Inside row $r$, the copies of $(a_1,a'_1)$ form a decreasing chain in the lower left and the copies of $(a_2,a'_2)$ a decreasing chain in the upper right. Copies of $(a_1,a'_1)$ to the right of $p$ lie below the rectangle, copies of $(a_2,a'_2)$ to the left of $\tilde p$ lie above it, and no point of row $r$ can come from a column $a$ strictly between $a_1$ and $a_2$, because $(a_1,a'_1),(a_2,a'_2)$ is a cover of $A_r$.}\label{fig:transfer}
+\end{figure}
+
+\begin{proof}
+Write $p=\big((a_1,i_1,b_1,j_1),(b',j',a'_1,i'_1)\big)$ and $\tilde p=\big((a_2,i_2,b_2,j_2),(b',j',a'_2,i'_2)\big)$, where $r=(b',j')$. Since $a_1<a_2$, $x(p)<x(\tilde p)$; since the $y$-coordinates share the digits $(b',j')$ and $a'_1<a'_2$, also $y(p)<y(\tilde p)$. So $(p,\tilde p)$ is an increasing pair.
+
+Suppose for contradiction that $q=\big((\alpha,\iota,\beta,\kappa),(\beta',\kappa',\alpha',\iota')\big)\in P$ lies in the open rectangle between $p$ and $\tilde p$. The $y$-coordinate of $q$ lies strictly between two quadruples with first digits $(b',j')$, so $(\beta',\kappa')=(b',j')$: the point $q$ lies in row $r$ and $\varphi_r(q)=(\alpha,\alpha')\in A_r$. Comparing first digits, $a_1\le\alpha\le a_2$ and $a'_1\le\alpha'\le a'_2$.
+
+\emph{Case $a_1<\alpha<a_2$.} Since $A_r$ is a partial permutation and $a'_1,a'_2$ are the partners of $a_1,a_2$, we have $\alpha'\notin\{a'_1,a'_2\}$, so $a'_1<\alpha'<a'_2$. Then $(\alpha,\alpha')$ lies in the open rectangle between $(a_1,a'_1)$ and $(a_2,a'_2)$, contradicting that they form a cover of $A_r$.
+
+\emph{Case $\alpha=a_1$.} Then $\alpha'=a'_1$, so $q$ and $p$ use the same child point and lie in columns $(a_1,\iota)$ and $(a_1,i_1)$. If $\iota=i_1$, they lie in the same cell, so $q=p$, which is not in the open rectangle. If $\iota<i_1$, then $x(q)<x(p)$. If $\iota>i_1$, then $\iota'=m+1-\iota+s_{r,a'_1}<i'_1$, so $y(q)<y(p)$. Each possibility contradicts the choice of $q$.
+
+\emph{Case $\alpha=a_2$.} Symmetrically $\alpha'=a'_2$; if $\iota>i_2$ then $x(q)>x(\tilde p)$, if $\iota<i_2$ then $\iota'>i'_2$ and $y(q)>y(\tilde p)$, and if $\iota=i_2$ then $q=\tilde p$.
+\end{proof}
+
+\begin{lemma}[Column transfer]\label[lemma]{lem:coltransfer}
+Let $p,\tilde p\in P$ lie in the same column $c$, and suppose that $\psi_c(p)=(b_1,b'_1)$ and $\psi_c(\tilde p)=(b_2,b'_2)$ form an increasing cover of $B_c$. Then $(p,\tilde p)$ is an increasing cover of $P$.
+\end{lemma}
+\begin{proof}
+Exchange the roles of the axes. Write $c=(a,i)$, $p=\big((a,i,b_1,j_1),(b'_1,j'_1,\cdot,\cdot)\big)$, $\tilde p=\big((a,i,b_2,j_2),(b'_2,j'_2,\cdot,\cdot)\big)$. As $b_1<b_2$ and $b'_1<b'_2$, the pair is increasing. A point $q$ in the open rectangle has $x$-coordinate strictly between two quadruples starting with $(a,i)$, so $q$ lies in column $c$; write $\psi_c(q)=(\beta,\beta')$ and $q=\big((a,i,\beta,\kappa),(\beta',\kappa',\cdot,\cdot)\big)$. Then $b_1\le\beta\le b_2$ and $b'_1\le\beta'\le b'_2$. If $b_1<\beta<b_2$, then $(\beta,\beta')$ blocks the cover of $B_c$. If $\beta=b_1$, then $\beta'=b'_1$, and $q$, $p$ lie in rows $(b'_1,\kappa')$ and $(b'_1,j'_1)$: if $\kappa'=j'_1$ then $q=p$; if $\kappa'<j'_1$ then $y(q)<y(p)$; and if $\kappa'>j'_1$ then $\kappa=m+1-\kappa'+t_{c,b_1}<j_1$, so $x(q)<x(p)$. The case $\beta=b_2$ is symmetric.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:comp-instance}
+$\Comp_m(\cX)$ is a random coded instance on $[N]^2$ with code length $2dmL$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:partperm}, $P$ is a partial permutation. Let $S$ be an independent set of $G(P)$ and fix a row $r$. Let $T_r=\{\varphi_r(p):p\in S\text{ in row }r\}$. If $T_r$ contained an increasing cover $\big((a_1,a'_1),(a_2,a'_2)\big)$ of $A_r$, we could pick $p,\tilde p\in S$ in row $r$ using these child points, and by \cref{lem:rowtransfer} $p\tilde p$ would be an edge inside $S$. So $T_r$ is independent in $G(A_r)$, and there is a code $w_r$ with $T_r\subseteq A_r(w_r)$. Likewise, by \cref{lem:coltransfer}, for every column $c$ there is a code $z_c$ with $\{\psi_c(p):p\in S\text{ in column }c\}\subseteq B_c(z_c)$. With $Z=(z,w)$ we get $S\subseteq P(Z)$.
+\end{proof}
+
+\subsection{Density and occupation probabilities}
+
+\begin{lemma}\label[lemma]{lem:density}
+Let $\varrho=1-\E|s|/m$, where $s$ is uniform on $\{-q,\dots,q\}$. Then $\varrho\ge0.99$ and $\mu(\Comp_m(\cX))=\varrho^2\mu(\cX)^2$.
+\end{lemma}
+\begin{proof}
+We have $\E|s|=\frac{2}{2q+1}\sum_{t=1}^qt=\frac{q(q+1)}{2q+1}\le\frac{q+1}2$, so $\E|s|/m\le\frac1{200}+\frac1{2m}\le0.01$ because $m\ge100$.
+
+By \eqref{eq:rule}, cell $((a,i),(b',j'))$ contains a point exactly when both of the events
+\begin{align*}
+ E^{\mathrm{row}}&=\{A_r(a)\text{ is defined and }m+1-i+s_{r,A_r(a)}\in[m]\},\\
+ E^{\mathrm{col}}&=\{B_c^{-1}(b')\text{ is defined and }m+1-j'+t_{c,B_c^{-1}(b')}\in[m]\}
+\end{align*}
+occur; the first depends only on the row data and the second only on the column data, so they are independent. All rows have the same law, so $\pi^{\rm row}_{a,i}:=\Pr(E^{\mathrm{row}})$ depends only on $(a,i)$; likewise $\pi^{\rm col}_{b',j'}:=\Pr(E^{\mathrm{col}})$ depends only on $(b',j')$. For a shift $s$, exactly $m-|s|$ indices $i\in[m]$ have $m+1-i+s\in[m]$. Since the shifts are independent of the copy $A$ of $\cX$,
+\[
+ \sum_{a,i}\pi^{\rm row}_{a,i}=\E|A|\cdot(m-\E|s|)=d\mu(\cX)\cdot m\varrho,
+\]
+and likewise $\sum_{b',j'}\pi^{\rm col}_{b',j'}=dm\mu(\cX)\varrho$. Hence
+\[
+ \E|P|=\sum_{a,i,b',j'}\pi^{\rm row}_{a,i}\,\pi^{\rm col}_{b',j'}=\big(dm\mu(\cX)\varrho\big)^2,
+\]
+and dividing by $N=d^2m^2$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:pointwise}
+Suppose that every position of $[d]^2$ is occupied by the point set of $\cX$ with probability at most $\Gamma/d$. Then every position of $[N]^2$ is occupied by the point set of $\Comp_m(\cX)$ with probability at most $2500\,\Gamma^2/N$.
+\end{lemma}
+\begin{proof}
+Fix $x=(a,i,b,j)$ and $y=(b',j',a',i')$, and let $c=(a,i)$, $r=(b',j')$. By \eqref{eq:rule}, $(x,y)\in P$ requires the four events $(a,a')\in A_r$, $(b,b')\in B_c$, $s_{r,a'}=i+i'-m-1$ and $t_{c,b}=j+j'-m-1$, which are independent. The first two have probability at most $\Gamma/d$ each, and the last two at most $\frac1{2q+1}<\frac{50}m$ each. The product is at most $\Gamma^2(50)^2/(d^2m^2)$.
+\end{proof}
+
+\subsection{The iterated construction, seeds and change bounds}\label{sec:seeds}
+From now on $k$ always denotes a power of two. Given integers $m_k$ ($k\ge2$), each divisible by $100$, we define
+\[
+ \cX_1=\text{the base instance},\quad N_1=2,\qquad
+ \cX_k=\Comp_{m_k}(\cX_{k/2}),\quad N_k=N_{k/2}^2m_k^2\quad(k\ge2).
+\]
+Thus $\cX_k$ is built from copies of the base instance arranged in a binary tree with $k$ leaves. Write $\lambda_k=\lambda(\cX_k)$, $\mu_k=\mu(\cX_k)$, and let $L_k$ be the code length of $\cX_k$; so $L_1=1$ and $L_k=2N_{k/2}m_kL_{k/2}$.
+
+\emph{Seeds.} It is convenient to view $\cX_k$ as a deterministic function of independent \emph{seeds}. The seed set of $\cX_1$ is its coin. The seed set of $\cX_k$ is the disjoint union of: for every row $r$, a copy of the seed set of $\cX_{k/2}$ (generating $A_r$) and the shifts $s_{r,a'}$; and for every column $c$, a copy of the seed set of $\cX_{k/2}$ (generating $B_c$) and the shifts $t_{c,b}$. All seeds are independent. An outcome is determined by the values $\omega$ of all seeds; we write $P_\omega$ and $P_\omega(z)$.
+
+\begin{definition}\label[definition]{def:changebound}
+A \emph{change bound} for $\cX_k$ is a family of numbers $(b_e)$, one for each seed $e$, such that for every code $z$ and every two seed values $\omega,\omega'$ that differ only in the seed $e$,
+\[
+ |P_\omega(z)\setminus P_{\omega'}(z)|\le b_e .
+\]
+\end{definition}
+Since $\omega$ and $\omega'$ may be exchanged, a change bound also bounds the number of points gained. The numbers $b_e$ do not depend on $z$ or $\omega$.
+
+\begin{lemma}\label[lemma]{lem:changebound}
+Define $D_1=2$, $A_1=4$, and for $k\ge2$, with $d=N_{k/2}$ and $m=m_k$,
+\[
+ D_k=mD_{k/2},\qquad A_k=2dm^3A_{k/2}+2d^2m^3 .
+\]
+Then $\cX_k$ has a change bound $(b_e)$ with $\max_eb_e\le D_k$ and $\sum_eb_e^2\le A_k$.
+\end{lemma}
+\begin{proof}
+For $k=1$ take $b=2$ for the coin: $|P(z)|\le2$ always.
+
+Let $k\ge2$ and let $(b^\circ_e)$ be a change bound for $\cX_{k/2}$ as in the induction hypothesis; use it in every copy. Define $b_e=m\,b^\circ_e$ for a seed $e$ of a copy $A_r$ or $B_c$, and $b_e=m$ for a shift $s_{r,a'}$ or $t_{c,b}$. We check that this is a change bound. Fix a code $Z=(z,w)$ and seed values $\omega,\omega'$ differing only in $e$.
+
+\emph{Case: $e$ is a seed of the copy $A_r$.} All other rows and all columns are unchanged. Whether a point of another row belongs to $P(Z)$ depends only on that row and the columns, so every lost point $p\in P_\omega(Z)\setminus P_{\omega'}(Z)$ lies in row $r$. Its row child point $\varphi_r(p)$ belongs to $A_r(w_r)$ under $\omega$. If it also belonged to $A_r(w_r)$ under $\omega'$, then \eqref{eq:rule} (with the unchanged shift and column data) would produce the same point $p$ in the same cell under $\omega'$, still selected; so $p$ would not be lost. Hence $\varphi_r(p)$ is one of at most $b^\circ_e$ child points lost from $A_r(w_r)$. Each child point is used by at most $m$ points of row $r$ (one in each column $(a,i)$, $i\in[m]$), so at most $mb^\circ_e$ points are lost.
+
+\emph{Case: $e=s_{r,a'}$.} Only the points of row $r$ using the child point with second coordinate $a'$ can be affected, and there are at most $m$ of them.
+
+Columns are symmetric. Now $\max b_e\le\max(mD_{k/2},m)=mD_{k/2}$ since $D_{k/2}\ge1$. For the sum of squares: there are $2dm$ copies, each contributing $m^2\sum b^\circ_e{}^2\le m^2A_{k/2}$, and $2dm\cdot d$ shifts, each contributing $m^2$. This gives $\sum b_e^2\le2dm^3A_{k/2}+2d^2m^3$.
+\end{proof}
+
+The following identity is the heart of the paper.
+
+\begin{lemma}[Counting]\label[lemma]{lem:counts}
+For every power of two $k$,
+\[
+ L_kD_k=kN_k\qquad\text{and}\qquad A_k\le(2k-1)N_kD_k .
+\]
+Moreover every position of $[N_k]^2$ is occupied by $\cX_k$ with probability at most $\Gamma_k/N_k$, where $\Gamma_k=50^{2(k-1)}$.
+\end{lemma}
+\begin{proof}
+For $k=1$: $L_1D_1=2=N_1$ and $A_1=4=N_1D_1$. For $k\ge2$, with $\ell=k/2$, $d=N_\ell$, $m=m_k$, and by induction,
+\[
+ L_kD_k=2dmL_\ell\cdot mD_\ell=2dm^2\cdot\ell N_\ell=2\ell d^2m^2=kN_k .
+\]
+Next, since $N_kD_k=d^2m^3D_\ell$,
+\[
+ \frac{A_k}{N_kD_k}=\frac{2A_\ell}{dD_\ell}+\frac2{D_\ell}\le2(2\ell-1)+1=2k-1,
+\]
+using $A_\ell\le(2\ell-1)dD_\ell$ and $D_\ell\ge2$. Finally, by \cref{lem:base} the claim on positions holds for $k=1$ with $\Gamma_1=1$, and by \cref{lem:pointwise} it holds with $\Gamma_k=2500\Gamma_\ell^2=50^{2+4(\ell-1)}=50^{2(k-1)}$.
+\end{proof}
+
+\begin{remark}
+A heuristic reading of $L_kD_k=kN_k$: there is one code bit for every leaf copy of the base instance, so $L_k$ counts the coins; one coin can affect at most $D_k$ points; and every point of $\cX_k$ depends on exactly $k$ coins. If every coin affected exactly $D_k$ of the $N_k$ potential positions, double counting the pairs (coin, position depending on it) would give exactly $L_kD_k=kN_k$.
+\end{remark}
+
+%======================================================================
+\section{One composition step}\label{sec:onestep}
+%======================================================================
+
+\subsection{Setting and statement}
+Throughout this section we fix a power of two $k\ge2$, put $\ell=k/2$, and write
+\[
+ \cX=\cX_\ell,\quad d=N_\ell,\quad L=L_\ell,\quad\lambda=\lambda_\ell,\quad D=D_\ell,\quad A=A_\ell .
+\]
+By \cref{lem:changebound,lem:counts}, $\cX$ has a change bound $(b_e)$ with $\max b_e\le D$ and $\sum b_e^2\le A\le(2\ell-1)dD$, and $LD=\ell d$. Let $m$ be divisible by $100$, let $\Comp_m(\cX)$ be as in \cref{def:comp}, put $N=d^2m^2$, and let $\Gamma$ be a number such that every position of $[N]^2$ is occupied with probability at most $\Gamma/N$.
+
+\emph{Weights.} A weight on the $x$-coordinates of $[N]^2$ is an array $u=(u_{a,i,b,j})$ of nonnegative reals, and a weight on the $y$-coordinates is an array $v=(v_{b',j',a',i'})$. We set $u_{a,i,b,j}=0$ and $v_{b',j',a',i'}=0$ whenever an index among $i,j,i',j'$ lies outside $[m]$; then expressions such as $v_{b',j',a',m+1-i+s}$ make sense for every shift. The \emph{score} of a set $S\subseteq P$ and the optimal score are
+\[
+ \mathrm{score}(S)=\frac1N\sum_{(x,y)\in S}u_xv_y,\qquad \Opt=\max_{Z}\mathrm{score}(P(Z)).
+\]
+Since $u/\sqrt N$ and $v/\sqrt N$ are unit vectors when $\norm u^2=\norm v^2=N$,
+\begin{equation}\label{eq:lambdanew}
+ \lambda(\Comp_m(\cX))=\sup\{\E\,\Opt:\ \norm u^2=\norm v^2=N\}.
+\end{equation}
+The main result of this section is:
+
+\begin{proposition}\label[proposition]{prop:onestep}
+Let $\norm u^2\le N$ and $\norm v^2\le N$. Then for every real $T\ge1$ and every integer $h\ge1$,
+\[
+ \E\,\Opt\le\lambda^2+\frac{2\Gamma}T+\frac{2T^2}{\sqrt h}+2kT^2\sqrt{\frac hm}.
+\]
+\end{proposition}
+
+\Cref{tab:notation} lists the notation of this section.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.33\textwidth}p{0.62\textwidth}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$d,\ L,\ \lambda,\ D,\ A$ & side, code length, parameter $\lambda$, maximal change bound and sum of squared change bounds of the child $\cX=\cX_{k/2}$\\
+$c=(a,i)$, $r=(b',j')$ & a column and a row of the composition\\
+$R_r=(A_r,s_r)$, $C_c=(B_c,t_c)$ & data of row $r$ and of column $c$; $R=(R_r)_r$, $C=(C_c)_c$\\
+$z=(z_c)_c$, $w=(w_r)_r$ & column codes and row codes; together they form a code $Z$ of the composition\\
+$u,\ v$; $\tilde u,\ \tilde v$ & weights on the $x$- and $y$-coordinates (zero out of range); truncated weights\\
+$f_{c,r}$, $g_{r,c}$ & offers of column $c$ to row $r$ and of row $r$ to column $c$ (\cref{sec:offers})\\
+$Q(C,R;z,w)$ & score of $P(z,w)$\\
+$\gamma$, $\rho$ & column and row policies (\cref{sec:games})\\
+$\EE,\PE,\PP$ & the three games (\cref{sec:games})\\
+$T$, $h$, $\delta$ & truncation level, sample size, and $\delta=T^2/\sqrt h+kT^2\sqrt{h/m}$\\
+\bottomrule
+\end{tabular}
+\caption{Notation of \cref{sec:onestep}.}\label{tab:notation}
+\end{table}
+
+\subsection{Truncating large weights}
+
+\begin{lemma}\label[lemma]{lem:trunc}
+Let $T\ge1$, and define $\tilde u_x=u_x\1\{u_x\le T\}$ and $\tilde v_y=v_y\1\{v_y\le T\}$. If $\norm u^2,\norm v^2\le N$, then
+\[
+ \E\,\Opt(u,v)\le\E\,\Opt(\tilde u,\tilde v)+\frac{2\Gamma}T .
+\]
+\end{lemma}
+
+The idea: a large entry of $u$ can only matter if the corresponding positions are occupied, and every position is occupied with small probability.
+
+\begin{proof}
+Write $u^>=u-\tilde u$ and $v^>=v-\tilde v$. Since $u_xv_y-\tilde u_x\tilde v_y=u^>_xv_y+\tilde u_xv^>_y\le u^>_xv_y+u_xv^>_y$, for every outcome and every code,
+\[
+ \mathrm{score}_{u,v}(P(Z))\le\mathrm{score}_{\tilde u,\tilde v}(P(Z))+\frac1N\sum_{(x,y)\in P}u^>_xv_y+\frac1N\sum_{(x,y)\in P}u_xv^>_y .
+\]
+Maximise over $Z$ and take expectations. For the first error term,
+\[
+ \E\sum_{(x,y)\in P}u^>_xv_y=\sum_{x,y}\Pr\big((x,y)\in P\big)u^>_xv_y\le\frac\Gamma N\Big(\sum_xu^>_x\Big)\Big(\sum_yv_y\Big).
+\]
+Every nonzero entry of $u^>$ exceeds $T$, so $u^>_x\le u_x^2/T$ and $\sum_xu^>_x\le\norm u^2/T\le N/T$. By \ref{F:CS}, $\sum_yv_y\le\sqrt N\norm v\le N$. So the first error term contributes at most $\Gamma/T$ after division by $N$, and the second term is handled in the same way.
+\end{proof}
+
+From now on (until the proof of \cref{prop:onestep}) we assume that \emph{all entries of $u$ and $v$ lie in $[0,T]$.}
+
+\subsection{Offers, and the score as a sum over cells}\label{sec:offers}
+We now write the score of $P(z,w)$ as a sum of products of a ``column part'' and a ``row part''. For column data $(B,t)$ of column $c=(a,i)$, a column code $z_c$ and a row $r=(b',j')$, the \emph{offer of column $c$ to row $r$} is
+\[
+ f_{c,r}\big((B,t),z_c\big)=\begin{cases}u_{a,i,b,m+1-j'+t_b}&\text{if $b=B^{-1}(b')$ is defined and $(b,b')\in B(z_c)$,}\\0&\text{otherwise.}\end{cases}
+\]
+For row data $(A,s)$ of row $r=(b',j')$, a row code $w_r$ and a column $c=(a,i)$, the \emph{offer of row $r$ to column $c$} is
+\[
+ g_{r,c}\big((A,s),w_r\big)=\begin{cases}v_{b',j',a',m+1-i+s_{a'}}&\text{if $a'=A(a)$ is defined and $(a,a')\in A(w_r)$,}\\0&\text{otherwise.}\end{cases}
+\]
+By \eqref{eq:rule} and the convention on out-of-range indices, the point of cell $(c,r)$ belongs to $P(z,w)$ and has weight $u_xv_y$ exactly when both offers are nonzero, and then $u_xv_y=f_{c,r}g_{r,c}$. Hence
+\begin{equation}\label{eq:Q}
+ \mathrm{score}(P(z,w))=Q(C,R;z,w):=\frac1N\sum_{c,r}f_{c,r}(C_c,z_c)\,g_{r,c}(R_r,w_r),
+\end{equation}
+and $\Opt=\max_{z,w}Q(C,R;z,w)$. All offers lie in $[0,T]$.
+
+\subsection{Three games}\label{sec:games}
+It helps to think of $\Opt$ as the value of a game in which a player chooses all the codes, and to compare it with games in which the player has less information. A \emph{row policy} $\rho=(\rho_r)_r$ assigns to every row $r$ and every possible value of its data $R_r$ a code $\rho_r(R_r)\in\code^L$; thus the code of row $r$ is chosen by looking only at that row. \emph{Column policies} $\gamma=(\gamma_c)_c$ are defined in the same way. We write $\rho(R)=(\rho_r(R_r))_r$ and $\gamma(C)=(\gamma_c(C_c))_c$. Define
+\begin{align*}
+ \EE&=\E_{C,R}\max_{z,w}Q(C,R;z,w),\\
+ \PE&=\E_C\Big[\max_z\ \E_R\max_wQ(C,R;z,w)\Big],\\
+ \PP&=\max_{\gamma,\rho}\ \E_{C,R}\,Q\big(C,R;\gamma(C),\rho(R)\big).
+\end{align*}
+Here $\E_R$ denotes expectation over $R$ alone. The letters describe the rows and then the columns: ``E'' (\emph{empirical}) means that the codes on that side may depend on everything drawn so far, and ``P'' (\emph{population}) means that they are given by a policy fixed in advance. In $\PE$ the column codes are chosen knowing all the column data but none of the row data, and then each row responds. Clearly $\E\,\Opt=\EE$.
+
+\begin{lemma}\label[lemma]{lem:PE-forms}
+For fixed $C$ and $z$, the function $Q(C,R;z,w)$ is a sum over rows $r$ of terms depending only on $R_r$ and $w_r$. Consequently
+\begin{gather*}
+ \E_R\max_wQ(C,R;z,w)=\max_\rho\E_RQ(C,R;z,\rho(R)),\\
+ \PE=\E_C\Big[\max_\rho\max_z\E_RQ(C,R;z,\rho(R))\Big].
+\end{gather*}
+\end{lemma}
+\begin{proof}
+The first statement is clear from \eqref{eq:Q}. Hence $\max_wQ=\sum_r\max_{w_r}(\cdots)$, and the row-by-row maximisers form a row policy $\rho^*$ with $\max_wQ=Q(C,R;z,\rho^*(R))$. This gives ``$\le$''; ``$\ge$'' holds since $Q(C,R;z,\rho(R))\le\max_wQ$ for every $\rho$. The second identity follows by exchanging the two maxima.
+\end{proof}
+
+The proof of \cref{prop:onestep} follows the chain (with $\delta=T^2/\sqrt h+kT^2\sqrt{h/m}$)
+\begin{align*}
+ \E\,\Opt(u,v)&\le\EE(\tilde u,\tilde v)+\tfrac{2\Gamma}T &&\text{(\cref{lem:trunc}, truncation)}\\
+ &\le\PE(\tilde u,\tilde v)+\tfrac{2\Gamma}T+\delta &&\text{(\cref{lem:rows}, empirical rows)}\\
+ &\le\PP(\tilde u,\tilde v)+\tfrac{2\Gamma}T+2\delta &&\text{(\cref{lem:cols}, empirical columns)}\\
+ &\le\lambda^2+\tfrac{2\Gamma}T+2\delta &&\text{(\cref{lem:PP}, population game)}.
+\end{align*}
+
+\subsection{The population game}
+
+\begin{lemma}\label[lemma]{lem:PP}
+If $\norm u^2\le N$ and $\norm v^2\le N$, then $\PP\le\lambda^2$.
+\end{lemma}
+\begin{proof}
+Fix policies $\gamma,\rho$ and write $f_{c,r}=f_{c,r}(C_c,\gamma_c(C_c))$ and $g_{r,c}=g_{r,c}(R_r,\rho_r(R_r))$. The first is a function of $C_c$ and the second of $R_r$, so they are independent, and with $\bar f_{c,r}=\E f_{c,r}$, $\bar g_{r,c}=\E g_{r,c}$,
+\[
+ \E_{C,R}Q=\frac1N\sum_{c,r}\bar f_{c,r}\,\bar g_{r,c}\le\frac1N\norm{\bar f}\,\norm{\bar g}
+\]
+by \ref{F:CS}. We show $\norm{\bar f}\le\lambda\norm u$ and $\norm{\bar g}\le\lambda\norm v$; then $\E Q\le\lambda^2\norm u\norm v/N\le\lambda^2$.
+
+\emph{Columns.} Fix $c=(a,i)$ and condition on its shifts $t_c$. For $j'\in[m]$ define $x^{(j')}\in\R^d_{\ge0}$ by $x^{(j')}_b=u_{a,i,b,m+1-j'+t_{c,b}}$. For $r=(b',j')$,
+\[
+ \E[f_{c,r}\mid t_c]=\E_{B_c}\Big[x^{(j')}_{b}\,\1\big\{(b,b')\in B_c(\gamma_c(B_c,t_c))\big\}\Big],\qquad b=B_c^{-1}(b').
+\]
+With $t_c$ fixed, $B\mapsto\gamma_c(B,t_c)$ is a code rule for $\cX$, so \cref{lem:operator}(b) gives $\sum_{b'}\E[f_{c,(b',j')}\mid t_c]^2\le\lambda^2\norm{x^{(j')}}^2$. For fixed $b$ the map $j'\mapsto m+1-j'+t_{c,b}$ is injective, so $\sum_{j'}\norm{x^{(j')}}^2\le\sum_{b,j}u_{a,i,b,j}^2$. By \ref{F:Jensen}, $\bar f_{c,r}^2\le\E\big[\E[f_{c,r}\mid t_c]^2\big]$, hence $\sum_r\bar f_{c,r}^2\le\lambda^2\sum_{b,j}u^2_{a,i,b,j}$, and summing over $c$ gives $\norm{\bar f}^2\le\lambda^2\norm u^2$.
+
+\emph{Rows.} Fix $r=(b',j')$ and condition on its shifts $s_r$. For $i\in[m]$ define $y^{(i)}\in\R^d_{\ge0}$ by $y^{(i)}_{a'}=v_{b',j',a',m+1-i+s_{r,a'}}$. For $c=(a,i)$,
+\[
+ \E[g_{r,c}\mid s_r]=\E_{A_r}\Big[y^{(i)}_{a'}\,\1\big\{(a,a')\in A_r(\rho_r(A_r,s_r))\big\}\Big],\qquad a'=A_r(a),
+\]
+which is the vector $\eta$ of \cref{lem:operator}(c) for the code rule $A\mapsto\rho_r(A,s_r)$. So $\sum_a\E[g_{r,(a,i)}\mid s_r]^2\le\lambda^2\norm{y^{(i)}}^2$, and by injectivity of $i\mapsto m+1-i+s_{r,a'}$ we get $\sum_i\norm{y^{(i)}}^2\le\sum_{a',i'}v^2_{b',j',a',i'}$. As before, $\norm{\bar g}^2\le\lambda^2\norm v^2$.
+\end{proof}
+
+\subsection{Replacing empirical rows}
+
+\begin{lemma}\label[lemma]{lem:rows}
+If all entries of $u,v$ lie in $[0,T]$, then for every integer $h\ge1$,
+\[
+ \EE\le\PE+\delta,\qquad\delta=\frac{T^2}{\sqrt h}+kT^2\sqrt{\frac hm}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix the column data $C$ throughout. For column codes $z$ and row data $R$ put $\Phi(z;R)=\max_wQ(C,R;z,w)$. Then
+\[
+ \EE=\E_C\E_R\max_z\Phi(z;R)\qquad\text{and}\qquad\PE=\E_C\max_z\E_R\Phi(z;R),
+\]
+so it suffices to show
+\begin{equation}\label{eq:rows-goal}
+ \E_R\max_z\Phi(z;R)\le\max_z\E_R\Phi(z;R)+\delta .
+\end{equation}
+On the left the column codes may depend on the rows; on the right they may not.
+
+\emph{Step 1: row coefficients.} For a row $r=(b',j')$ with data $R_r=(A_r,s_r)$ and a child point $e=(a,a')\in A_r$, define the \emph{own weights} $\alpha_{r,e,i}=v_{b',j',a',m+1-i+s_{r,a'}}\in[0,T]$ for $i\in[m]$, and the \emph{coefficient}
+\[
+ \kappa_{r,e}(z)=\frac1m\sum_{i=1}^m\alpha_{r,e,i}\,f_{(a,i),r}\big(C_{(a,i)},z_{(a,i)}\big)\ \in[0,T^2].
+\]
+Regrouping the sum \eqref{eq:Q} by the child points of the rows (the offer $g_{r,(a,i)}$ equals $\alpha_{r,e,i}$ if $e=(a,A_r(a))\in A_r(w_r)$ and $0$ otherwise),
+\[
+ Q(C,R;z,w)=\frac1{d^2m}\sum_r\sum_{e\in A_r(w_r)}\kappa_{r,e}(z),\qquad
+ \Phi(z;R)=\frac1{d^2m}\sum_r\max_{w_r}\sum_{e\in A_r(w_r)}\kappa_{r,e}(z).
+\]
+So each row faces a maximisation over its own codes, with coefficients determined by the columns.
+
+\emph{Step 2: sampling.} Let $\xi=(\iota_{a,l})_{a\in[d],\,l\in[h]}$ be independent uniform elements of $[m]$, independent of everything else. For $e=(a,a')$ replace the average over $i$ by the average over the sampled indices:
+\begin{gather*}
+ \khat_{r,e}(z)=\frac1h\sum_{l=1}^h\alpha_{r,e,\iota_{a,l}}\,f_{(a,\iota_{a,l}),r}\big(C_{(a,\iota_{a,l})},z_{(a,\iota_{a,l})}\big),\\
+ \Phihat(z;R,\xi)=\frac1{d^2m}\sum_r\max_{w_r}\sum_{e\in A_r(w_r)}\khat_{r,e}(z).
+\end{gather*}
+Thus the rows now look only at the \emph{sampled columns} $(a,\iota_{a,l})$; see \cref{fig:sampling}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+\foreach \g in {0,1,2} {
+  \pgfmathsetmacro{\xo}{\g*11}
+  \foreach \t in {0,...,9} {\draw[gray!40] (\xo+\t,0) rectangle (\xo+\t+1,8);}
+  \node[below] at (\xo+5,0) {\small $a=\the\numexpr\g+1\relax$};
+}
+\foreach \x in {2,7,13,15,25,28} {\fill[orange!45] (\x,0) rectangle (\x+1,8);}
+\fill[blue!15,opacity=0.8] (-0.5,4) rectangle (32.5,5);
+\draw[blue!70!black] (-0.5,4) rectangle (32.5,5);
+\node[right,blue!70!black] at (32.6,4.5) {\small row $r$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (0,8.3) -- (10,8.3) node[midway,above=4pt] {\small $m$ columns $(1,i)$};
+\end{tikzpicture}
+\caption{Sampling in the proof of \cref{lem:rows} (here $d=3$, $m=10$, $h=2$). For each $a$ the $h$ sampled columns $(a,\iota_{a,l})$ are shaded. The coefficients of every row are computed from the offers of the sampled columns only, so they depend on the column codes only through the $hd$ codes of the sampled columns.}\label{fig:sampling}
+\end{figure}
+
+\begin{claim}\label{cl:rows-acc}
+For every fixed $z$ and $R$, $\ \Phi(z;R)\le\E_\xi\Phihat(z;R,\xi)\le\Phi(z;R)+T^2/\sqrt h$.
+\end{claim}
+\begin{proof}
+For $e=(a,a')$, $\khat_{r,e}$ is the average of $h$ independent copies of the random variable $\alpha_{r,e,\iota}f_{(a,\iota),r}$ with $\iota$ uniform on $[m]$, whose mean is $\kappa_{r,e}$ and whose values lie in $[0,T^2]$. The first inequality follows from \ref{F:convex} applied in each row. For the second, \ref{F:lip} gives $|\Phihat-\Phi|\le\frac1{d^2m}\sum_r\sum_{e\in A_r}|\khat_{r,e}-\kappa_{r,e}|$; by \ref{F:avg} each term has expectation at most $T^2/\sqrt h$, and there are at most $dm\cdot d=d^2m$ pairs $(r,e)$.
+\end{proof}
+
+\begin{claim}\label{cl:rows-tables}
+Fix $\xi$. Then $\Phihat(z;R,\xi)$ depends on $z$ only through the \emph{table}
+\[
+ \tau(z)=\Big(f_{(a,\iota_{a,l}),r}\big(C_{(a,\iota_{a,l})},z_{(a,\iota_{a,l})}\big)\Big)_{a,l,r},
+\]
+and as $z$ ranges over all column codes, $\tau(z)$ takes at most $2^{hdL}$ values.
+\end{claim}
+\begin{proof}
+The first statement is clear from the definition of $\khat$. The table is determined by $C$ and the codes $z_c$ of the sampled columns $c=(a,\iota_{a,l})$. There are at most $hd$ sampled columns and $2^L$ codes for each of them.
+\end{proof}
+
+Fix $\xi$, let $\cT(\xi)$ be the set of possible tables, and for $\tau\in\cT(\xi)$ write $\Phihat_\tau(R)$ for the common value of $\Phihat(z;R,\xi)$ over all $z$ with $\tau(z)=\tau$.
+
+\begin{claim}\label{cl:rows-conc}
+For fixed $\xi$ and $\tau$, the function $\Phihat_\tau$ of the row seeds satisfies the hypothesis of \cref{thm:mcd} with $\sum_ec_e^2\le W:=T^4kD/(d^2m)$.
+\end{claim}
+\begin{proof}
+The row data $R$ are a function of the row seeds: the seeds of all copies $A_r$ and all shifts $s_{r,a'}$. These are independent. After the normalisation $1/(d^2m)$, every coefficient contributes at most $T^2/(d^2m)$.
+
+Let $\omega,\omega'$ differ only in a seed $e$ of the copy $A_r$. Other rows are unchanged. Let $w_r$ be an optimal code of row $r$ under $\omega$. Under $\omega'$ the set $A_r(w_r)$ loses at most $b_e$ child points, by the definition of a change bound. The child points that remain keep their coefficients, because $\khat_{r,(a,a')}$ depends only on the fixed table $\tau$, on $a'$ and on $s_{r,a'}$; new child points only add nonnegative terms. Using the code $w_r$ under $\omega'$ shows $\Phihat_\tau(\omega')\ge\Phihat_\tau(\omega)-b_eT^2/(d^2m)$, and exchanging $\omega,\omega'$ gives $c_e=b_eT^2/(d^2m)$.
+
+If $e=s_{r,a'}$, only the coefficient of the child point of $A_r$ with second coordinate $a'$ (if any) changes, and it stays in $[0,T^2]$; by \ref{F:lip} we may take $c_e=T^2/(d^2m)$.
+
+Summing over the $dm$ rows, each with seeds whose squared change bounds sum to at most $A$ and with $d$ shifts,
+\[
+ \sum_ec_e^2\le dm\,(A+d)\Big(\frac{T^2}{d^2m}\Big)^2\le dm\cdot kdD\cdot\frac{T^4}{d^4m^2}=\frac{T^4kD}{d^2m},
+\]
+because $A+d\le(2\ell-1)dD+dD=kdD$ (using $D\ge1$).
+\end{proof}
+
+\emph{Step 3: assembling.} Let $R'$ be an independent copy of $R$ and put
+\[
+ \Delta_\xi(R)=\max_{\tau\in\cT(\xi)}\Big(\Phihat_\tau(R)-\E_{R'}\Phihat_\tau(R')\Big).
+\]
+By \cref{cl:rows-tables,cl:rows-conc} and \cref{cor:max} with $M\le2^{hdL}$, and then the key identity $LD=\ell d$,
+\[
+ \E_R\Delta_\xi(R)\le\sqrt{\frac{W\,hdL\log2}2}=T^2\sqrt{\frac{kDhL\log2}{2dm}}=T^2\sqrt{\frac{k\ell\,h\log2}{2m}}\le kT^2\sqrt{\frac hm}.
+\]
+This is the step where the code length and the change bound compensate each other: $W$ is proportional to $D$, the number of tables is $2^{hdL}$, and $LD=\ell d$ does not depend on $D$.
+
+Let $z^*(R)$ be a maximiser of $\Phi(\cdot\,;R)$. Using \cref{cl:rows-acc} (the sample $\xi$ is independent of $R$, hence of $z^*(R)$), then the definition of $\Delta_\xi$ with $\tau=\tau(z^*(R))$, and then \cref{cl:rows-acc} again for the fixed codes $z^*(R)$ and the row data $R'$,
+\begin{align*}
+ \E_R\Phi(z^*(R);R)&\le\E_\xi\E_R\Phihat\big(z^*(R);R,\xi\big)
+ \le\E_\xi\E_R\Big[\E_{R'}\Phihat\big(z^*(R);R',\xi\big)+\Delta_\xi(R)\Big]\\
+ &\le\E_R\E_{R'}\Big[\Phi\big(z^*(R);R'\big)+\frac{T^2}{\sqrt h}\Big]+kT^2\sqrt{\frac hm}
+ \le\max_z\E_{R'}\Phi(z;R')+\delta .
+\end{align*}
+This is \eqref{eq:rows-goal}.
+\end{proof}
+
+\subsection{Replacing empirical columns}
+
+\begin{lemma}\label[lemma]{lem:cols}
+If all entries of $u,v$ lie in $[0,T]$, then for every integer $h\ge1$, $\PE\le\PP+\delta$.
+\end{lemma}
+
+\begin{proof}
+The structure is the same as in the proof of \cref{lem:rows}, with rows and columns exchanged. The difference is that the rows are already ``population'', so what is chosen adaptively is a row \emph{policy}. For a row policy $\rho$ and column data $C$ define
+\[
+ \Psi(\rho;C)=\max_z\E_RQ(C,R;z,\rho(R)),
+\]
+so that $\PE=\E_C\max_\rho\Psi(\rho;C)$ by \cref{lem:PE-forms}. Let $\rho^*_C$ be a maximiser and $C'$ an independent copy of $C$. We show
+\begin{equation}\label{eq:cols-goal}
+ \E_C\Psi(\rho^*_C;C)\le\E_C\E_{C'}\Psi(\rho^*_C;C')+\delta,
+\end{equation}
+and that $\E_{C'}\Psi(\rho;C')\le\PP$ for every fixed row policy $\rho$; together these prove the lemma.
+
+\emph{Step 1: column coefficients.} For a row policy $\rho$, the expected offer of row $r$ to column $c$ is $\theta_{r,c}(\rho)=\E_{R_r}\big[g_{r,c}(R_r,\rho_r(R_r))\big]\in[0,T]$. For column data $C_c=(B_c,t_c)$ of $c=(a,i)$ and a child point $e=(b,b')\in B_c$, define own weights $\beta_{c,e,j'}=u_{a,i,b,m+1-j'+t_{c,b}}\in[0,T]$ and the coefficient
+\[
+ G_{c,e}(\rho)=\frac1m\sum_{j'=1}^m\beta_{c,e,j'}\,\theta_{(b',j'),c}(\rho)\ \in[0,T^2].
+\]
+By linearity of expectation (with $C$ fixed, the column part of every cell is fixed),
+\[
+ \E_RQ(C,R;z,\rho(R))=\frac1{d^2m}\sum_c\sum_{e\in B_c(z_c)}G_{c,e}(\rho),\qquad
+ \Psi(\rho;C)=\frac1{d^2m}\sum_c\max_{z_c}\sum_{e\in B_c(z_c)}G_{c,e}(\rho).
+\]
+In particular the maximising $z_c$ depends only on $C_c$, so it is given by a column policy $\gamma$, and $\E_{C'}\Psi(\rho;C')=\E_{C',R}Q(C',R;\gamma(C'),\rho(R))\le\PP$. This is the second statement above.
+
+\emph{Step 2: sampling.} For every $b'\in[d]$ and $l\in[h]$ let $\zeta_{b',l}$ be uniform on $[m]$ and let $\tilde R_{b',l}$ be a fresh draw of row data; all these are independent of each other and of $C,C'$. Write $\xi$ for the collection. For a row policy $\rho$, a column $c$ and a child point $e=(b,b')\in B_c$, put
+\[
+ \Ghat_{c,e}(\rho)=\frac1h\sum_{l=1}^h\beta_{c,e,\zeta_{b',l}}\;g_{r_l,c}\big(\tilde R_{b',l},\rho_{r_l}(\tilde R_{b',l})\big),\qquad r_l=(b',\zeta_{b',l});
+\]
+that is, the offer of the sampled row $r_l$ is computed on a fresh draw of its data, using its policy. Let
+\[
+ \Psihat(\rho;C,\xi)=\frac1{d^2m}\sum_c\max_{z_c}\sum_{e\in B_c(z_c)}\Ghat_{c,e}(\rho).
+\]
+
+\begin{claim}\label{cl:cols-acc}
+For every fixed $\rho$ and $C$, $\ \Psi(\rho;C)\le\E_\xi\Psihat(\rho;C,\xi)\le\Psi(\rho;C)+T^2/\sqrt h$.
+\end{claim}
+\begin{proof}
+The $h$ terms of $\Ghat_{c,e}$ are independent, lie in $[0,T^2]$, and have mean $G_{c,e}$, because $\zeta_{b',l}$ is uniform and $\tilde R_{b',l}$ has the law of the data of row $(b',\zeta_{b',l})$. The rest is as in \cref{cl:rows-acc}, with at most $d^2m$ pairs $(c,e)$.
+\end{proof}
+
+\begin{claim}\label{cl:cols-tables}
+Fix $\xi$. Then $\Psihat(\rho;C,\xi)$ depends on $\rho$ only through the table $\tau(\rho)=\big(\rho_{(b',\zeta_{b',l})}(\tilde R_{b',l})\big)_{b',l}$ of codes, and the set $\cT(\xi)$ of possible tables has at most $2^{hdL}$ elements and does not depend on $C$.
+\end{claim}
+\begin{proof}
+For fixed $\xi$, the sampled offers $g_{r_l,c}(\tilde R_{b',l},\cdot)$ for all columns $c$ are determined by the code chosen on the fresh draw $\tilde R_{b',l}$. There are $hd$ pairs $(b',l)$, each with $2^L$ possible codes.
+\end{proof}
+
+For $\tau\in\cT(\xi)$ write $\Psihat_\tau(C)$ for the common value.
+
+\begin{claim}\label{cl:cols-conc}
+For fixed $\xi$ and $\tau$, the function $\Psihat_\tau$ of the column seeds satisfies the hypothesis of \cref{thm:mcd} with $\sum_ec_e^2\le W=T^4kD/(d^2m)$.
+\end{claim}
+\begin{proof}
+As in \cref{cl:rows-conc}: the coefficient $\Ghat_{c,(b,b')}$ depends only on $\tau$, $\xi$, $b'$ and $t_{c,b}$, so changing a seed of the copy $B_c$ removes at most $b_e$ child points from $B_c(z_c)$ for the old optimal code $z_c$ and leaves the coefficients of the others unchanged, while changing $t_{c,b}$ changes a single coefficient within $[0,T^2]$. The same computation gives the bound $W$.
+\end{proof}
+
+\emph{Step 3: assembling.} Put $\Delta'_\xi(C)=\max_{\tau\in\cT(\xi)}\big(\Psihat_\tau(C)-\E_{C'}\Psihat_\tau(C')\big)$. Exactly as in the proof of \cref{lem:rows}, \cref{cl:cols-tables,cl:cols-conc}, \cref{cor:max} and $LD=\ell d$ give $\E_C\Delta'_\xi(C)\le kT^2\sqrt{h/m}$. Since $\xi$ is independent of $C$ and $C'$, \cref{cl:cols-acc} gives
+\begin{align*}
+ \E_C\Psi(\rho^*_C;C)&\le\E_\xi\E_C\Psihat(\rho^*_C;C,\xi)
+ \le\E_\xi\E_C\Big[\E_{C'}\Psihat(\rho^*_C;C',\xi)+\Delta'_\xi(C)\Big]\\
+ &\le\E_C\E_{C'}\Big[\Psi(\rho^*_C;C')+\frac{T^2}{\sqrt h}\Big]+kT^2\sqrt{\frac hm},
+\end{align*}
+where in the second step $\Psihat(\rho^*_C;\cdot\,,\xi)=\Psihat_\tau(\cdot)$ with $\tau=\tau(\rho^*_C)\in\cT(\xi)$, and in the last step we applied \cref{cl:cols-acc} to the fixed policy $\rho^*_C$ and the column data $C'$. This is \eqref{eq:cols-goal}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:onestep}}{the proposition}}
+Let $\tilde u,\tilde v$ be the truncations of \cref{lem:trunc}; their entries lie in $[0,T]$ and their norms are at most those of $u,v$. By \cref{lem:trunc,lem:rows,lem:cols,lem:PP},
+\[
+ \E\,\Opt(u,v)\le\frac{2\Gamma}T+\EE(\tilde u,\tilde v)\le\frac{2\Gamma}T+\PP(\tilde u,\tilde v)+2\delta\le\lambda^2+\frac{2\Gamma}T+\frac{2T^2}{\sqrt h}+2kT^2\sqrt{\frac hm}.\qquad\qed
+\]
+
+%======================================================================
+\section{Parameters and the proof of the main theorem}\label{sec:proof}
+%======================================================================
+
+\subsection{Choice of parameters}
+For every power of two $k\ge2$ we choose
+\[
+ T_k=2^{24k},\qquad h_k=2^{120k},\qquad m_k=100\cdot2^{256k}.
+\]
+Note that, unlike $L_k$ and $D_k$, these numbers do not depend on the sizes of the earlier instances.
+
+\begin{lemma}\label[lemma]{lem:recursion}
+For every power of two $k\ge2$, $\lambda_k\le\lambda_{k/2}^2+2^{-8k}$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:counts} we may take $\Gamma=\Gamma_k=50^{2(k-1)}\le2^{12k}$. By \eqref{eq:lambdanew} and \cref{prop:onestep} with $T=T_k$, $h=h_k$, $m=m_k$,
+\[
+ \lambda_k-\lambda_{k/2}^2\le2\cdot2^{12k-24k}+2\cdot2^{48k-60k}+2k\cdot2^{48k}\sqrt{\frac{2^{120k}}{100\cdot2^{256k}}}=4\cdot2^{-12k}+\frac k5\,2^{-20k}.
+\]
+For $k\ge2$ this is at most $2^{-8k}\big(4\cdot2^{-8}+\frac k5\,2^{-12k}\big)\le2^{-8k}$.
+\end{proof}
+
+% lax begin Lax717073Proofs.construction
+\begin{lemma}\label[lemma]{lem:decay}
+For every power of two $k$, $\lambda_k\le0.81\cdot0.82^{k-1}$ and $\mu_k\ge0.99^{2(k-1)}$. Consequently $\lambda_k/\mu_k\le(0.82/0.99^2)^k\le e^{-0.178k}$.
+\end{lemma}
+\begin{proof}
+For $k=1$ both bounds hold by \cref{lem:base}. If $\lambda_{k/2}\le0.81\cdot0.82^{k/2-1}$, then by \cref{lem:recursion}
+\[
+ \lambda_k\le0.81^2\cdot0.82^{k-2}+2^{-8k}\le0.81\cdot0.82^{k-1},
+\]
+because the difference $0.81\cdot0.82^{k-1}-0.81^2\cdot0.82^{k-2}=0.0081\cdot0.82^{k-2}$ is at least $2^{-8k}$ (as $0.82>2^{-8}$ and the inequality holds for $k=2$). For the density, $\mu_k=\varrho_k^2\mu_{k/2}^2$ with $\varrho_k\ge0.99$ by \cref{lem:density}, so $\mu_k\ge0.99^2\cdot0.99^{4(k/2-1)}=0.99^{2(k-1)}$. Finally
+\[
+ \frac{\lambda_k}{\mu_k}\le\frac{0.81}{0.82}\cdot0.99^2\cdot\Big(\frac{0.82}{0.99^2}\Big)^k\le\Big(\frac{0.82}{0.99^2}\Big)^k,
+\]
+and $\log(0.82/0.99^2)=-0.1784\ldots$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:size}
+For every power of two $k$, $\log_2N_k=k+512k\log_2k+2(k-1)\log_2100$. In particular $\log_2N_k\le520k\log_2k$ for $k\ge4$.
+\end{lemma}
+\begin{proof}
+Let $f(k)$ denote the right-hand side. Then $f(1)=1=\log_2N_1$, and for $k\ge2$,
+\[
+ 2f(k/2)+2\log_2m_k=k+512k(\log_2k-1)+2(k-2)\log_2100+512k+2\log_2100=f(k),
+\]
+which matches $\log_2N_k=2\log_2N_{k/2}+2\log_2m_k$. For $k\ge4$ we have $\log_2k\ge2$, so $k+2(k-1)\log_2100\le15k\le8k\log_2k$.
+\end{proof}
+% lax end
+
+\subsection{Padding to exactly \texorpdfstring{$n$}{n} points}
+
+\begin{lemma}\label[lemma]{lem:copies}
+Let $P$ be a finite point set with distinct coordinates, and let $t\ge1$. Place translates $P_1,\dots,P_t$ of $P$ so that every point of $P_s$ has larger $x$- and $y$-coordinates than every point of $P_1\cup\dots\cup P_{s-1}$, and let $Q$ be obtained from $P_1\cup\dots\cup P_t$ by deleting some points of $P_t$. Then $\alpha(Q)\le t\,\alpha(P)$. After ranking the coordinates, $Q$ is the graph of a permutation of $[|Q|]$ with the same increasing covers.
+\end{lemma}
+\begin{proof}
+Let $(p,p')$ be an increasing cover of $P_s$ with $p,p'\in Q$. The open rectangle between $p$ and $p'$ lies in the bounding box of $P_s$, which contains no point of another translate; and it contains no point of $P_s$. So $(p,p')$ is a cover of $Q$. Hence if $S$ is independent in $G(Q)$, then each $S\cap P_s$ is independent in $G(P_s)$, which is isomorphic to $G(P)$; so $|S|\le t\,\alpha(P)$. Ranking preserves the order of coordinates and hence all covers.
+\end{proof}
+
+% lax begin Lax717073Proofs.lowerBound
+\subsection{Proof of \texorpdfstring{\cref{thm:main}}{the main theorem}}
+Let $n$ be large and let $k$ be the largest power of two with $N_k\le n$; for $n\ge N_2$ we have $k\ge2$. Since $N_k\ge N_{k/2}^2$, we have $\log_2N_k\ge2\log_2N_{k/2}$, hence $\log_2N_k\ge k$ and $k\le\log_2n$. By maximality and \cref{lem:size} (note $2k\ge4$),
+\[
+ \log_2n<\log_2N_{2k}\le520\cdot2k\log_2(2k)\le1040\,k\log_2(2\log_2n)\le2080\,k\log_2\log_2n,
+\]
+using $2\log_2n\le(\log_2n)^2$ for $n\ge4$. Hence $k\ge\log_2n/(2080\log_2\log_2n)$.
+
+% lax begin Lax717073.Scale
+By \cref{lem:ratio,lem:decay}, some outcome of $\cX_k$ has a nonempty point set $P$ with $M=|P|\le N_k\le n$ and $\alpha(P)\le e^{-0.178k}M$.
+% lax end
+Apply \cref{lem:copies} with $t=\lceil n/M\rceil$ copies, deleting points of the last copy so that exactly $n$ points remain. Since $n\ge M$, we have $t\le2n/M$, and the resulting permutation of $[n]$ has
+\[
+ \alpha\le t\,\alpha(P)\le\frac{2n}M\,e^{-0.178k}M=2n\,e^{-0.178k}\le2n\exp\Big(-\frac{0.178\log_2n}{2080\log_2\log_2n}\Big).
+\]
+Since $\log_2n/\log_2\log_2n\ge\log n/(2\log\log n)$ for large $n$, this is at most $n\exp(-c\log n/\log\log n)$ for a suitable absolute constant $c>0$ and all $n\ge n_0$.
+% lax begin Lax717073Proofs.chromatic
+By \cref{lem:cover-is-delaunay}, the rectangle Delaunay graph of this set has chromatic number at least $n/\alpha\ge\exp(c\log n/\log\log n)$.
+% lax end
+% lax end
+Together with~\cite{K26} this proves \cref{thm:main}.\qed
+
+%======================================================================
+\section{Remarks}\label{sec:remarks}
+%======================================================================
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Why codes?} The comparison of \cref{sec:onestep} must control a maximum over all the ways in which the opposite side can behave. Describing the selected sets by codes makes this family small: what the responding side sees is a list of $hd$ codes, i.e.\ $hdL$ bits. At the same time a fixed code selects its set ``obliviously'', so that changing one seed removes at most $b_e\le D$ selected points for every code. The losses in the two places are measured by $L$ and by $D$, and only their product $LD=\ell d$ enters. Without this compensation one would need $m_k$ to exceed $D_{k/2}$, which forces $\log N_k$ to grow like $k(\log k)^2$ and loses a factor $\log\log n$ in the exponent.
+\item \emph{Constants.} No attempt was made to optimise the constants; the choices of $T_k,h_k,m_k$ only serve to keep \cref{lem:recursion} short.
+\end{enumerate}
+
+%======================================================================
+\appendix
+\section{The bounded differences inequality}\label[appendix]{app:mcd}
+%======================================================================
+
+In this appendix we prove \cref{thm:mcd}; see~\cite{McD,BLM} for more background. All random variables take finitely many values.
+
+\begin{lemma}[Hoeffding's lemma~\cite{Hoe}]\label[lemma]{lem:hoeffding}
+Let $Y$ be a random variable with $\E Y=0$ and $a\le Y\le b$. Then $\E e^{tY}\le e^{t^2(b-a)^2/8}$ for every real $t$.
+\end{lemma}
+\begin{proof}
+Let $\psi(t)=\log\E e^{tY}$, a smooth function with $\psi(0)=0$ and $\psi'(t)=\E[Ye^{tY}]/\E e^{tY}$, so $\psi'(0)=\E Y=0$. Differentiating again,
+\[
+ \psi''(t)=\frac{\E[Y^2e^{tY}]}{\E e^{tY}}-\Big(\frac{\E[Ye^{tY}]}{\E e^{tY}}\Big)^2,
+\]
+which is the variance of $Y$ under the probability measure $\mathbb Q_t$ with $\mathbb Q_t(\{\omega\})=\Pr(\{\omega\})e^{tY(\omega)}/\E e^{tY}$. Under any probability measure, a random variable $Y$ with values in $[a,b]$ has variance at most $\E\big(Y-\frac{a+b}2\big)^2\le\big(\frac{b-a}2\big)^2$. Hence $\psi''\le(b-a)^2/4$ everywhere, and by Taylor's theorem $\psi(t)=\psi(0)+t\psi'(0)+\frac{t^2}2\psi''(\theta)\le t^2(b-a)^2/8$ for some $\theta$ between $0$ and $t$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:mcd}]
+Number the variables $\omega_1,\dots,\omega_n$ and write $c_1,\dots,c_n$ for the constants. For $0\le e\le n$ let $F_e=\E[F\mid\omega_1,\dots,\omega_e]$, the average of $F$ over $\omega_{e+1},\dots,\omega_n$ with the first $e$ variables fixed. Then $F_0=\E F$, $F_n=F$, and $F-\E F=\sum_{e=1}^nV_e$ with $V_e=F_e-F_{e-1}$.
+
+Fix $e$ and the values of $\omega_1,\dots,\omega_{e-1}$. For a possible value $x$ of $\omega_e$ let $\phi(x)$ be the average of $F$ over $\omega_{e+1},\dots,\omega_n$, with $\omega_e=x$. By independence, these remaining variables have the same law whatever $x$ is, so for two values $x,x'$,
+\[
+ \phi(x)-\phi(x')=\E_{\omega_{e+1},\dots,\omega_n}\big[F(\dots,x,\dots)-F(\dots,x',\dots)\big]\in[-c_e,c_e].
+\]
+So $\phi$ takes values in an interval of length at most $c_e$. Moreover $V_e=\phi(\omega_e)-\E\phi(\omega_e)$, which has mean zero given $\omega_1,\dots,\omega_{e-1}$ and takes values in an interval of length at most $c_e$. By \cref{lem:hoeffding},
+\[
+ \E\big[e^{tV_e}\mid\omega_1,\dots,\omega_{e-1}\big]\le e^{t^2c_e^2/8}.
+\]
+Since $V_1,\dots,V_{e-1}$ are functions of $\omega_1,\dots,\omega_{e-1}$, we obtain by induction on $e$
+\[
+ \E e^{t(V_1+\dots+V_e)}=\E\Big[e^{t(V_1+\dots+V_{e-1})}\,\E\big[e^{tV_e}\mid\omega_1,\dots,\omega_{e-1}\big]\Big]\le e^{t^2(c_1^2+\dots+c_e^2)/8},
+\]
+and $e=n$ gives the theorem.
+\end{proof}
+
+%======================================================================
+\begin{thebibliography}{99}
+%======================================================================
+
+\bibitem{AEGR}
+D.~Ajwani, K.~Elbassioni, S.~Govindarajan and S.~Ray,
+\emph{Conflict-free coloring for rectangle ranges using $O(n^{.382})$ colors},
+Discrete Comput.\ Geom.\ \textbf{48} (2012), 39--52.
+
+\bibitem{BLM}
+S.~Boucheron, G.~Lugosi and P.~Massart,
+\emph{Concentration Inequalities: A Nonasymptotic Theory of Independence},
+Oxford University Press, 2013.
+
+\bibitem{CPST}
+X.~Chen, J.~Pach, M.~Szegedy and G.~Tardos,
+\emph{Delaunay graphs of point sets in the plane with respect to axis-parallel rectangles},
+Random Structures Algorithms \textbf{34} (2009), 11--23.
+
+\bibitem{Hoe}
+W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J.\ Amer.\ Statist.\ Assoc.\ \textbf{58} (1963), 13--30.
+
+\bibitem{JKL}
+Z.~Jin, M.~Kwan and L.~Lichev,
+\emph{Colouring random Hasse diagrams and box-Delaunay graphs},
+preprint, \href{https://arxiv.org/abs/2501.12373}{arXiv:2501.12373}, 2025.
+
+\bibitem{K26}
+C.~Keller,
+\emph{Subpolynomial coloring of rectangle Delaunay graphs},
+preprint, \href{https://arxiv.org/abs/2612.09149}{arXiv:2612.09149}, 2026.
+
+\bibitem{KN}
+I.~Kříž and J.~Nešetřil,
+\emph{Chromatic number of Hasse diagrams, eyebrows and dimension},
+Order \textbf{8} (1991), 41--48.
+
+\bibitem{McD}
+C.~McDiarmid,
+\emph{On the method of bounded differences},
+in: Surveys in Combinatorics, 1989, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{141}, Cambridge University Press, 1989, 148--188.
+
+\bibitem{Sm}
+S.~Smorodinsky,
+\emph{Conflict-free coloring and its applications},
+in: Geometry---Intuitive, Discrete, and Convex, Bolyai Soc.\ Math.\ Stud.\ \textbf{24}, Springer, 2013, 331--389.
+\href{https://arxiv.org/abs/1005.3616}{arXiv:1005.3616}.
+
+\bibitem{ST}
+A.~Suk and I.~Tomon,
+\emph{Hasse diagrams with large chromatic number},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{53} (2021), 747--758.
+
+\bibitem{T24}
+I.~Tomon,
+\emph{Coloring lines and Delaunay graphs with respect to boxes},
+Random Structures Algorithms \textbf{64} (2024), 645--662.
+
+\bibitem{T26}
+I.~Tomon,
+\emph{Box-Delaunay graphs of large chromatic number},
+preprint, \href{https://arxiv.org/abs/2609.01439}{arXiv:2609.01439}, 2026.
+
+\end{thebibliography}
+
+\end{document}
