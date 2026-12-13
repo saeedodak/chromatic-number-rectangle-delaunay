@@ -1,8 +1,8 @@
-import Lax717073.Chromatic
-import Lax717073.LowerBound
+import Lax191628.Chromatic
+import Lax191628.LowerBound
 
-namespace Lax717073Proofs
-open Lax717073
+namespace Lax191628Proofs
+open Lax191628
 
 theorem ofProper (h : LowerBound.Holds) : Chromatic.Bound := by
   obtain ⟨c, hc, n₀, hn⟩ := h
@@ -14,11 +14,11 @@ theorem ofProper (h : LowerBound.Holds) : Chromatic.Bound := by
 
 /--
 ---
-conclusion: Lax717073.Chromatic.chromatic
+conclusion: Lax191628.Chromatic.chromatic
 ---
 Every graph colouring separates each pair isolated by a rectangle.
 Apply the bound on proper colourings and round up to the nearest integer.
 -/
 theorem chromatic : Chromatic.Bound := ofProper LowerBound.lowerBound
 
-end Lax717073Proofs
+end Lax191628Proofs

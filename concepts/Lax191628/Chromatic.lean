@@ -1,4 +1,4 @@
-import Lax717073.Geometry
+import Lax191628.Geometry
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Algebra.Order.Floor.Semiring
 
@@ -13,7 +13,7 @@ gives a graph of chromatic number at least $\exp(c\log n/\log\log n)$.
 Rounding up expresses the real bound as an integer.
 -/
 
-namespace Lax717073.Chromatic
+namespace Lax191628.Chromatic
 open Geometry Real
 
 def graph {n : ℕ} (π : Equiv.Perm (Fin n)) : SimpleGraph (Fin n) where
@@ -31,4 +31,4 @@ def Bound : Prop :=
 
 axiom chromatic : Bound
 
-end Lax717073.Chromatic
+end Lax191628.Chromatic

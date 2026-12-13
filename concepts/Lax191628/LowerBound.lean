@@ -1,4 +1,4 @@
-import Lax717073.Geometry
+import Lax191628.Geometry
 
 /-!
 ---
@@ -12,7 +12,7 @@ $n$-point set whose rectangle Delaunay graph requires at least
 $\exp(c\log n/\log\log n)$ colours.
 -/
 
-namespace Lax717073.LowerBound
+namespace Lax191628.LowerBound
 open Geometry Real
 
 def Holds : Prop :=
@@ -25,4 +25,4 @@ def Holds : Prop :=
 
 axiom lowerBound : Holds
 
-end Lax717073.LowerBound
+end Lax191628.LowerBound

@@ -1,12 +1,12 @@
-import Lax717073.LowerBound
-import Lax717073.Scale
+import Lax191628.LowerBound
+import Lax191628.Scale
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Prod.Lex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.GCongr
 
-namespace Lax717073Proofs
-open Lax717073.Geometry Finset
+namespace Lax191628Proofs
+open Lax191628.Geometry Finset
 variable {n : ℕ}
 
 theorem isolated_of_cover (π : Equiv.Perm (Fin n)) {p q : Fin n} (h : Cover id π p q) :
@@ -122,4 +122,4 @@ theorem pad {V D : Type} [Fintype V] [LinearOrder D] (x y : V → D)
   rw [Fintype.card_fin, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast ht') ha
 
-end Lax717073Proofs
+end Lax191628Proofs

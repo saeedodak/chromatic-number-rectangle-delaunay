@@ -1,4 +1,4 @@
-import Lax717073.Geometry
+import Lax191628.Geometry
 
 /-!
 ---
@@ -11,7 +11,7 @@ graph occupies at most $\exp(-0.178k)$ of the points. The ambient coordinate
 order is arbitrary since ranking preserves all comparisons.
 -/
 
-namespace Lax717073.Scale
+namespace Lax191628.Scale
 open Geometry
 
 /-- Natural logarithm of the side length at k = 2^j. -/
@@ -28,4 +28,4 @@ def Witness (j : ℕ) : Prop :=
 
 axiom construction : ∀ j : ℕ, Witness j
 
-end Lax717073.Scale
+end Lax191628.Scale

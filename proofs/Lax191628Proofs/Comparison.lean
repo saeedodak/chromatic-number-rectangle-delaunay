@@ -1,9 +1,9 @@
-import Lax717073Proofs.Population
+import Lax191628Proofs.Population
 
 open Finset Function Real
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 set_option linter.unusedSectionVars false
 
 variable {D X Z Y H : Type} [Fintype D] [LinearOrder D] [Fintype X] [Nonempty X]
@@ -167,4 +167,4 @@ lemma bounded_op {p : Model D D X Z} {V T r t e l : ℝ} (h : Valid p) (hc : Con
   unfold d at second
   linarith
 
-end Lax717073Proofs
+end Lax191628Proofs

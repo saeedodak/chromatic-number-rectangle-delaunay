@@ -1,9 +1,9 @@
-import Lax717073Proofs.Noise
+import Lax191628Proofs.Noise
 
 open Finset
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 set_option linter.unusedSectionVars false
 
 variable {D E X Z : Type} [Fintype D] [Fintype E] [Fintype X] [Nonempty X]
@@ -123,4 +123,4 @@ lemma cross_flat {p : Model D E X Z} {g : ℝ} (h : Valid p) (hg : Flat p g) :
   have hp (i j) : 0 ≤ 𝔼 x, p x none i j := expect_nonneg fun _ _ => h.pos _ _ _ _
   exact mul_le_mul (hg _ _) (hg _ _) (hp _ _) ((hp a.1 b.2).trans (hg _ _))
 
-end Lax717073Proofs
+end Lax191628Proofs

@@ -1,9 +1,9 @@
-import Lax717073Proofs.Probability
+import Lax191628Proofs.Probability
 
 open Finset Real
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 
 variable {X Z I A T H : Type} [Fintype X] [Nonempty X] [Fintype Z] [Nonempty Z]
   [Fintype I] [Fintype A] [Nonempty A] [Fintype T]
@@ -81,4 +81,4 @@ theorem replace_empirical {b q n t v e : ℝ} (hb : 0 < b) (hq : 0 < q)
   rw [expect_add_distrib, Fintype.expect_const]
   exact add_le_add_left (pop (p x) fun y => best (val y (p x))) _
 
-end Lax717073Proofs
+end Lax191628Proofs

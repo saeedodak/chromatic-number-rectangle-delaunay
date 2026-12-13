@@ -1,10 +1,10 @@
-import Lax717073Proofs.Rule
+import Lax191628Proofs.Rule
 
 open Real Finset
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
-open Lax717073.Scale
+namespace Lax191628Proofs
+open Lax191628.Scale
 
 def coin : Model Bool Bool Bool Bool := fun x z i j =>
   if x then (if i = j then 0 else 1)
@@ -104,4 +104,4 @@ lemma stages (j : ℕ) :
     rw [axis_eq,hm,hq]
     exact growth (size_pos _) hs
 
-end Lax717073Proofs
+end Lax191628Proofs

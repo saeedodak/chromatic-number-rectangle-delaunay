@@ -77,13 +77,13 @@ Determining the order of magnitude of $X(n)$ has been a long-standing problem. A
 
 \subsection{The main result}
 
-% lax begin Lax717073.LowerBound
+% lax begin Lax191628.LowerBound
 \begin{theorem}\label{thm:main}
 There are absolute constants $c>0$ and $n_0$ such that for every $n\ge n_0$ there is a permutation of $[n]$ whose increasing cover graph (defined in \cref{sec:covers}) has independence number at most
 \[
  n\exp\!\Big(-c\,\frac{\log n}{\log\log n}\Big).
 \]
-% lax begin Lax717073.Chromatic
+% lax begin Lax191628.Chromatic
 Consequently $X(n)\ge \exp\!\big(c\log n/\log\log n\big)$ for all $n\ge n_0$,
 % lax end
 % lax end
@@ -98,7 +98,7 @@ The lower bound is proved in a self-contained way; only the final equality uses~
 \subsection{Permutations and increasing covers}\label{sec:covers}
 Throughout, all point sets have \emph{distinct coordinates}: no two points share an $x$-coordinate or a $y$-coordinate. A set $P\subseteq [d]\times[d]$ with this property is a \emph{partial permutation} of $[d]^2$; if $|P|=d$ it is the graph of a permutation of $[d]$.
 
-% lax begin Lax717073.Geometry
+% lax begin Lax191628.Geometry
 \begin{definition}\label[definition]{def:cover}
 Let $P$ be a set of points with distinct coordinates. Two points $p=(x_1,y_1)$ and $q=(x_2,y_2)$ of $P$ form an \emph{increasing pair} if $x_1<x_2$ and $y_1<y_2$. An increasing pair $(p,q)$ is an \emph{increasing cover} if no point of $P$ lies in the open rectangle $(x_1,x_2)\times(y_1,y_2)$. The \emph{increasing cover graph} $G(P)$ has vertex set $P$ and an edge $pq$ for every increasing cover $(p,q)$. We write $\alpha(P)$ for the independence number of $G(P)$.
 \end{definition}
@@ -906,7 +906,7 @@ By \cref{lem:counts} we may take $\Gamma=\Gamma_k=50^{2(k-1)}\le2^{12k}$. By \eq
 For $k\ge2$ this is at most $2^{-8k}\big(4\cdot2^{-8}+\frac k5\,2^{-12k}\big)\le2^{-8k}$.
 \end{proof}
 
-% lax begin Lax717073Proofs.construction
+% lax begin Lax191628Proofs.construction
 \begin{lemma}\label[lemma]{lem:decay}
 For every power of two $k$, $\lambda_k\le0.81\cdot0.82^{k-1}$ and $\mu_k\ge0.99^{2(k-1)}$. Consequently $\lambda_k/\mu_k\le(0.82/0.99^2)^k\le e^{-0.178k}$.
 \end{lemma}
@@ -943,7 +943,7 @@ Let $P$ be a finite point set with distinct coordinates, and let $t\ge1$. Place 
 Let $(p,p')$ be an increasing cover of $P_s$ with $p,p'\in Q$. The open rectangle between $p$ and $p'$ lies in the bounding box of $P_s$, which contains no point of another translate; and it contains no point of $P_s$. So $(p,p')$ is a cover of $Q$. Hence if $S$ is independent in $G(Q)$, then each $S\cap P_s$ is independent in $G(P_s)$, which is isomorphic to $G(P)$; so $|S|\le t\,\alpha(P)$. Ranking preserves the order of coordinates and hence all covers.
 \end{proof}
 
-% lax begin Lax717073Proofs.lowerBound
+% lax begin Lax191628Proofs.lowerBound
 \subsection{Proof of \texorpdfstring{\cref{thm:main}}{the main theorem}}
 Let $n$ be large and let $k$ be the largest power of two with $N_k\le n$; for $n\ge N_2$ we have $k\ge2$. Since $N_k\ge N_{k/2}^2$, we have $\log_2N_k\ge2\log_2N_{k/2}$, hence $\log_2N_k\ge k$ and $k\le\log_2n$. By maximality and \cref{lem:size} (note $2k\ge4$),
 \[
@@ -951,7 +951,7 @@ Let $n$ be large and let $k$ be the largest power of two with $N_k\le n$; for $n
 \]
 using $2\log_2n\le(\log_2n)^2$ for $n\ge4$. Hence $k\ge\log_2n/(2080\log_2\log_2n)$.
 
-% lax begin Lax717073.Scale
+% lax begin Lax191628.Scale
 By \cref{lem:ratio,lem:decay}, some outcome of $\cX_k$ has a nonempty point set $P$ with $M=|P|\le N_k\le n$ and $\alpha(P)\le e^{-0.178k}M$.
 % lax end
 Apply \cref{lem:copies} with $t=\lceil n/M\rceil$ copies, deleting points of the last copy so that exactly $n$ points remain. Since $n\ge M$, we have $t\le2n/M$, and the resulting permutation of $[n]$ has
@@ -959,7 +959,7 @@ Apply \cref{lem:copies} with $t=\lceil n/M\rceil$ copies, deleting points of the
  \alpha\le t\,\alpha(P)\le\frac{2n}M\,e^{-0.178k}M=2n\,e^{-0.178k}\le2n\exp\Big(-\frac{0.178\log_2n}{2080\log_2\log_2n}\Big).
 \]
 Since $\log_2n/\log_2\log_2n\ge\log n/(2\log\log n)$ for large $n$, this is at most $n\exp(-c\log n/\log\log n)$ for a suitable absolute constant $c>0$ and all $n\ge n_0$.
-% lax begin Lax717073Proofs.chromatic
+% lax begin Lax191628Proofs.chromatic
 By \cref{lem:cover-is-delaunay}, the rectangle Delaunay graph of this set has chromatic number at least $n/\alpha\ge\exp(c\log n/\log\log n)$.
 % lax end
 % lax end

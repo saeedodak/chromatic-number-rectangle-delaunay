@@ -1,9 +1,9 @@
-import Lax717073Proofs.Composition
+import Lax191628Proofs.Composition
 
 open Finset Function
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 set_option linter.unusedSectionVars false
 
 variable {D E X Z : Type} [Fintype D] [Fintype E] [Fintype X] [Nonempty X]
@@ -172,4 +172,4 @@ lemma cross_conc {p : Model D E X Z} {v : ℝ} (h : Valid p) (hc : Concentrated 
     intro i x
     exact hc _ b t hb ht fun a d c h0 e => hf _ _ _ h0 (cross_change h x y i e)
 
-end Lax717073Proofs
+end Lax191628Proofs

@@ -1,12 +1,12 @@
-import Lax717073Proofs.Adaptivity
-import Lax717073.Geometry
+import Lax191628Proofs.Adaptivity
+import Lax191628.Geometry
 import Mathlib.Data.Prod.Lex
 import Mathlib.Data.Finset.Sort
 
 open Finset Real
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 
 abbrev Mat (D E : Type) := D → E → ℝ
 /-- The entry at `none` is the full incidence matrix. The entry at `some z` is the
@@ -114,4 +114,4 @@ lemma Valid.total (h : Valid p) (x : X) (z : Option Z) :
   exact (sum_le_sum fun i _ => he i).trans_eq (by simp [size])
 
 end
-end Lax717073Proofs
+end Lax191628Proofs

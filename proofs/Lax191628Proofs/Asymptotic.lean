@@ -1,9 +1,9 @@
-import Lax717073Proofs.Padding
+import Lax191628Proofs.Padding
 import Mathlib.Tactic.FieldSimp
 
-namespace Lax717073Proofs
-open Lax717073.Scale
-open Real Lax717073 Lax717073.Geometry
+namespace Lax191628Proofs
+open Lax191628.Scale
+open Real Lax191628 Lax191628.Geometry
 
 lemma side_lower {j : ℕ} (hj : 1 ≤ j) : (2:ℝ)^j ≤ logSide j := by
   have h2 := log_le_sub_one_of_pos (show (0:ℝ) < 2⁻¹ by norm_num)
@@ -89,4 +89,4 @@ theorem reduction (construction : ∀ j, Scale.Witness j) : LowerBound.Holds := 
     exact mul_le_mul_of_nonneg_left (rate hj hl hu) (by positivity)
   exact ⟨π, hi, colors (hp.trans_le hle) hi⟩
 
-end Lax717073Proofs
+end Lax191628Proofs

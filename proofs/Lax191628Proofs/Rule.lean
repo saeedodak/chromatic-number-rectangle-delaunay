@@ -1,9 +1,9 @@
-import Lax717073Proofs.Iteration
+import Lax191628Proofs.Iteration
 
 open Finset Real
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 set_option linter.unusedSectionVars false
 
 variable {D X Z : Type}
@@ -90,4 +90,4 @@ lemma paper_step {p : Model D D X Z} {k m q : ℕ} [NeZero m] [NeZero q]
   rw [heq]
   exact ⟨(step hk h hm hq).relabel _ _, (cross_sym _).relabel _ _⟩
 
-end Lax717073Proofs
+end Lax191628Proofs

@@ -12,7 +12,7 @@ colouring separates any two distinct points isolated by a closed axis-parallel
 rectangle in the real plane. The indices of the permutation label its points.
 -/
 
-namespace Lax717073.Geometry
+namespace Lax191628.Geometry
 
 variable {V D : Type} [LinearOrder D] {n : ℕ}
 
@@ -30,4 +30,4 @@ def Isolated (π : Equiv.Perm (Fin n)) (p q : Fin n) : Prop :=
 def Proper {r : ℕ} (π : Equiv.Perm (Fin n)) (f : Fin n → Fin r) : Prop :=
   ∀ p q, Isolated π p q → f p ≠ f q
 
-end Lax717073.Geometry
+end Lax191628.Geometry

@@ -1,9 +1,9 @@
-import Lax717073Proofs.Parameters
+import Lax191628Proofs.Parameters
 
 open Real Finset
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 set_option linter.unusedSectionVars false
 
 variable {D X Z : Type} [Fintype D] [LinearOrder D] [Nonempty D]
@@ -143,4 +143,4 @@ lemma step {p : Model D D X Z} {k m q : ℕ} [NeZero m] [NeZero q]
   · rw [hn',size_block]
     exact count_step hd (by exact_mod_cast (NeZero.one_le : 1 ≤ m)) h.counts
 
-end Lax717073Proofs
+end Lax191628Proofs

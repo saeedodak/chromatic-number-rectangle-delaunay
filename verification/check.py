@@ -5,12 +5,12 @@ import subprocess
 
 root = Path(__file__).resolve().parents[1]
 record = json.loads((root / "build-output.json").read_text())
-if record["id"] != "lax-717073" or not record["localValidation"]["replay"]:
-    raise SystemExit("Rebuild lax-717073 using lax build --replay .")
+if record["id"] != "lax-191628" or not record["localValidation"]["replay"]:
+    raise SystemExit("Rebuild lax-191628 using lax build --replay .")
 statements = {s["id"] for c in record["concepts"] for s in c["statements"]}
 proofs = record["proofs"]
-chain = ["Lax717073.Scale.construction", "Lax717073.LowerBound.lowerBound",
-         "Lax717073.Chromatic.chromatic"]
+chain = ["Lax191628.Scale.construction", "Lax191628.LowerBound.lowerBound",
+         "Lax191628.Chromatic.chromatic"]
 edges = {p["conclusion"]: p["assumptions"] for p in proofs}
 if statements != set(chain) or len(proofs) != 3 or edges != {
     chain[0]: [], chain[1]: [chain[0]], chain[2]: [chain[1]]

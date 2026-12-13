@@ -1,10 +1,10 @@
-import Lax717073Proofs.Density
-import Lax717073Proofs.Comparison
+import Lax191628Proofs.Density
+import Lax191628Proofs.Comparison
 
 open Finset Real
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 set_option linter.unusedSectionVars false
 
 variable {D X Z : Type} [Fintype D] [LinearOrder D] [Nonempty D] [Fintype X] [Nonempty X]
@@ -105,4 +105,4 @@ lemma uncap {p : Model D D X Z} {g T l R l' : ℝ} (h : Valid p) (hg : Flat p g)
   rw [expect_add_distrib] at he'
   linarith [mul_le_mul_of_nonneg_left ((add_le_add eu ev).trans_eq eq) hl]
 
-end Lax717073Proofs
+end Lax191628Proofs

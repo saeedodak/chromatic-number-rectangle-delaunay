@@ -1,9 +1,9 @@
-import Lax717073Proofs.Base
+import Lax191628Proofs.Base
 
-open Real Finset Lax717073.Geometry Lax717073
+open Real Finset Lax191628.Geometry Lax191628
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 
 variable {D X Z : Type} [Fintype D] [LinearOrder D] [Nonempty D]
   [Fintype X] [Nonempty X] [Fintype Z] [Nonempty Z]
@@ -87,7 +87,7 @@ lemma independent_code {p : Model D D X Z} (h : Valid p) (x : X)
 
 /--
 ---
-conclusion: Lax717073.Scale.construction
+conclusion: Lax191628.Scale.construction
 ---
 Start with the two permutations on two points. Expand each point to a shifted
 decreasing chain, then intersect independent families of rows and columns.
@@ -132,7 +132,7 @@ theorem construction (j : ℕ) : Scale.Witness j := by
 
 /--
 ---
-conclusion: Lax717073.LowerBound.lowerBound
+conclusion: Lax191628.LowerBound.lowerBound
 ---
 Choose a dyadic scale using the size estimate. Take ordered copies, retain
 exactly $n$ points, and rank their coordinates. Every colour class avoids
@@ -140,4 +140,4 @@ increasing covers since each cover is isolated by its closed bounding box.
 -/
 theorem lowerBound : LowerBound.Holds := reduction Scale.construction
 
-end Lax717073Proofs
+end Lax191628Proofs

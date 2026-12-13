@@ -1,9 +1,9 @@
-import Lax717073Proofs.Noise
+import Lax191628Proofs.Noise
 
 open Finset Function
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 set_option linter.unusedSectionVars false
 
 variable {D E X Z : Type} [Fintype D] [Fintype E] [Fintype X] [Nonempty X]
@@ -114,4 +114,4 @@ lemma population {p : Model D E X Z} {l : ℝ} (h : Valid p) (ho : Op p l) (hl :
   apply sum_le_sum; intro j _
   nlinarith [sq_nonneg ((𝔼 x, offer p u x (z x) i j) - 𝔼 y, offer p v y (w y) j i)]
 
-end Lax717073Proofs
+end Lax191628Proofs

@@ -7,7 +7,7 @@ import Mathlib.Tactic.GCongr
 open Finset Real Function
 open scoped BigOperators
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 
 variable {A B I : Type} [Fintype A] [Fintype B] [Fintype I]
 
@@ -227,4 +227,4 @@ lemma sample [DecidableEq I] [Nonempty I] (f : A → ℝ) {b q : ℝ} (hb : 0 < 
   rw [expect_sub_distrib]
   linarith
 
-end Lax717073Proofs
+end Lax191628Proofs

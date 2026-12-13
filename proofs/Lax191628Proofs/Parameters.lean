@@ -1,10 +1,10 @@
-import Lax717073Proofs.Truncation
-import Lax717073Proofs.Asymptotic
+import Lax191628Proofs.Truncation
+import Lax191628Proofs.Asymptotic
 
 open Real
 noncomputable section
-namespace Lax717073Proofs
-open Lax717073.Scale
+namespace Lax191628Proofs
+open Lax191628.Scale
 
 def scale (k : ℕ) := (2 : ℝ)^k
 def density (k : ℕ) := (10000/9801 : ℝ) * (9801/10000)^k
@@ -98,4 +98,4 @@ lemma growth {j : ℕ} {d : ℝ} (hd : 0 < d) (h : log d = logSide j) :
   rw [pow_succ]
   ring
 
-end Lax717073Proofs
+end Lax191628Proofs

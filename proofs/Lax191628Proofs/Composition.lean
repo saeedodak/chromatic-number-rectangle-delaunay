@@ -1,8 +1,8 @@
-import Lax717073Proofs.Model
+import Lax191628Proofs.Model
 
 open Finset
 noncomputable section
-namespace Lax717073Proofs
+namespace Lax191628Proofs
 
 variable {D E X Z : Type} {m q : ℕ}
 
@@ -194,4 +194,4 @@ lemma cross_valid [Fintype D] [Fintype E] [Fintype X] {p : Model D E X Z} (h : V
     change p (x a.1) (some (z a.1)) b.1 a.2 * p (y b.1) (some (w b.1)) a.1 b.2 = 1
     rw [hz _ _ hab, hw _ _ hab, one_mul]
 
-end Lax717073Proofs
+end Lax191628Proofs
